@@ -1,0 +1,46 @@
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <img src="assets/img/logo.svg" alt="ThreeStack logo" class="brand-mark" />
+          <span class="brand-name">Three<em>Stack</em></span>
+        </a>
+        <p>Freelance-built systems, acquired outright. No subscriptions, no lock-in — just software that becomes yours.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#about">What We Do</a>
+        <a href="#systems">Systems</a>
+        <a href="#process">Process</a>
+        <a href="#team">Team</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:threestack344@gmail.com">threestack344@gmail.com</a>
+        <a href="tel:+639000000000">+63 900 000 0000</a>
+        <span>Philippines · Remote-first</span>
+      </div>
+    </div>
+    <div class="container footer-bar">
+      <span>© <?= date('Y') ?> ThreeStack. All systems are our own work.</span>
+      <span>Built by three stacks of the stack.</span>
+    </div>
+  </footer>
+
+  <!-- ============ PROJECT MODAL ============ -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" data-close aria-label="Close">×</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    const PROJECTS = <?= json_encode($projects, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
+    const ICONS = <?= json_encode($icons, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
+  </script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
