@@ -3,6 +3,17 @@
    PROJECTS and ICONS are injected by PHP (see partials/footer.php)
    ============================================================ */
 
+/* ---------- smooth scroll (Lenis) ---------- */
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const lenis = !reducedMotion && window.Lenis ? new Lenis({ anchors: true }) : null;
+if (lenis) {
+  const raf = (time) => {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  };
+  requestAnimationFrame(raf);
+}
+
 const grid = document.getElementById("systemsGrid");
 
 /* ---------- card spotlight follows cursor ---------- */
@@ -50,12 +61,14 @@ function openModal(p) {
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";
+  lenis?.stop();
 }
 
 function closeModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
   document.body.style.overflow = "";
+  lenis?.start();
 }
 
 grid.addEventListener("click", (e) => {

@@ -34,7 +34,7 @@
   <!-- ============ PROJECT MODAL ============ -->
   <div class="modal" id="projectModal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
-    <div class="modal-card" role="dialog" aria-modal="true">
+    <div class="modal-card" role="dialog" aria-modal="true" data-lenis-prevent>
       <button class="modal-close" data-close aria-label="Close">×</button>
       <div class="modal-body" id="modalBody"></div>
     </div>
@@ -44,6 +44,7 @@
     const PROJECTS = <?= json_encode($projects, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
     const ICONS = <?= json_encode($icons, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
   <script src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/../assets/js/main.js') ?>"></script>
   <script type="module" src="assets/js/hero-scene.js?v=<?= filemtime(__DIR__ . '/../assets/js/hero-scene.js') ?>"></script>
 </body>
