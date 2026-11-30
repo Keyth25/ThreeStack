@@ -1,0 +1,98 @@
+/* Hero 3D visual — renders the ThreeStack Digital Core scene (Three.js). */
+const container = document.getElementById('heroScene');
+if (container) init();
+
+async function init() {
+  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const data = await (await fetch('assets/models/ThreeStack-Digital-Core.json')).json();
+  const loader = new THREE.ObjectLoader();
+  const scene = await loader.parseAsync(data.scene);
+  const camera = await loader.parseAsync(data.camera);
+
+  scene.background = null; // transparent — page background shows through
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  container.appendChild(renderer.domElement);
+
+  // Parallax pivot around the whole model
+  const core = scene.getObjectByName('ThreeStack_Digital_Core');
+  const pivot = new THREE.Object3D();
+  if (core) { scene.add(pivot); pivot.add(core); }
+
+  const stack = scene.getObjectByName('Floating_Stack');
+  const beacons = ['Cyan_OrbitBeacon', 'Violet_OrbitBeacon', 'Magenta_OrbitBeacon']
+    .map(n => scene.getObjectByName(n)).filter(Boolean);
+
+  // Tilted rings precess around Y via their own pivots
+  const rings = ['Orbit_Cyan', 'Orbit_Violet', 'Orbit_Magenta']
+    .map(n => scene.getObjectByName(n)).filter(Boolean);
+  for (const ring of rings) {
+    const p = new THREE.Object3D();
+    ring.parent.add(p);
+    p.add(ring);
+    ring.userData.pivot = p;
+  }
+
+  const ringSpeeds = [0.12, -0.09, 0.07];
+  const beaconSpeeds = [0.9, -0.7, 0.55];
+  const zAxis = new THREE.Vector3(0, 0, 1); // torus lies in its local XY plane
+
+  // Framing — fit the model's bounding sphere to the container
+  const box = new THREE.Box3().setFromObject(core || scene);
+  const sphere = box.getBoundingSphere(new THREE.Sphere());
+
+  function resize() {
+    const w = container.clientWidth, h = container.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    const vfov = THREE.MathUtils.degToRad(camera.fov) / 2;
+    const hfov = Math.atan(Math.tan(vfov) * camera.aspect);
+    const dist = (sphere.radius / Math.tan(Math.min(vfov, hfov))) * 0.6;
+    const dir = camera.position.clone().sub(sphere.center).normalize();
+    camera.position.copy(sphere.center).addScaledVector(dir, dist);
+    camera.lookAt(sphere.center);
+    // Nudge the model slightly right on wide layouts
+    if (camera.aspect > 1.05) camera.setViewOffset(w, h, -w * 0.07, 0, w, h);
+    else camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(resize).observe(container);
+  resize();
+
+  // Gentle pointer parallax
+  let tx = 0, ty = 0;
+  const hero = container.closest('.hero') || container;
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - 0.5) * 0.5;
+    ty = ((e.clientY - r.top) / r.height - 0.5) * 0.3;
+  });
+  hero.addEventListener('pointerleave', () => { tx = ty = 0; });
+
+  let visible = true;
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(container);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clock = new THREE.Clock();
+
+  if (reduced) { renderer.render(scene, camera); return; }
+
+  renderer.setAnimationLoop(() => {
+    if (!visible) return;
+    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+
+    rings.forEach((r, i) => r.userData.pivot.rotation.y += ringSpeeds[i] * dt);
+    beacons.forEach((b, i) => b.position.applyAxisAngle(zAxis, beaconSpeeds[i] * dt));
+    if (stack) {
+      stack.rotation.y += 0.18 * dt;
+      stack.position.y = Math.sin(t * 0.8) * 0.06;
+    }
+    pivot.rotation.y += (tx - pivot.rotation.y) * 0.06;
+    pivot.rotation.x += (ty - pivot.rotation.x) * 0.06;
+
+    renderer.render(scene, camera);
+  });
+}

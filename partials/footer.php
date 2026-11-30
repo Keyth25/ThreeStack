@@ -3,8 +3,8 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a href="#home" class="brand">
-          <img src="assets/img/logo.svg" alt="ThreeStack logo" class="brand-mark" />
-          <span class="brand-name">Three<em>Stack</em></span>
+          <img src="assets/img/logo.png" alt="ThreeStack" class="brand-logo logo-dark" height="48" />
+          <img src="assets/img/logo-light.png" alt="ThreeStack" class="brand-logo logo-light" height="48" />
         </a>
         <p>Freelance-built systems, acquired outright. No subscriptions, no lock-in — just software that becomes yours.</p>
       </div>
@@ -41,6 +41,7 @@
     const PROJECTS = <?= json_encode($projects, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
     const ICONS = <?= json_encode($icons, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
   </script>
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/../assets/js/main.js') ?>"></script>
+  <script type="module" src="assets/js/hero-scene.js?v=<?= filemtime(__DIR__ . '/../assets/js/hero-scene.js') ?>"></script>
 </body>
 </html>

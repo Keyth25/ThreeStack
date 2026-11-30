@@ -43,24 +43,7 @@ require __DIR__ . '/partials/header.php';
       </div>
 
       <div class="hero-visual" aria-hidden="true">
-        <?php
-        /* First 3 catalog entries power the floating preview cards */
-        $heroCards = array_slice($projects, 0, 3);
-        $heroTags  = ['Acquired', 'Demo ready', 'In catalog'];
-        foreach ($heroCards as $i => $hp):
-        ?>
-        <div class="stack-card layer-<?= $i + 1 ?>">
-          <div class="sc-head">
-            <span class="sc-dot <?= $hp['accent'] === 'cyan' ? '' : $hp['accent'] ?>"></span>
-            <span class="sc-title"><?= h($hp['name']) ?></span>
-            <span class="sc-tag <?= $hp['accent'] === 'cyan' ? '' : $hp['accent'] ?>"><?= $heroTags[$i] ?? '' ?></span>
-          </div>
-          <div class="sc-bars"><i style="--w:82%"></i><i style="--w:64%"></i><i style="--w:91%"></i></div>
-        </div>
-        <?php endforeach; ?>
-        <div class="orbit-chip chip-a">PHP</div>
-        <div class="orbit-chip chip-b">MySQL</div>
-        <div class="orbit-chip chip-c">JavaScript</div>
+        <div class="hero-scene" id="heroScene"></div>
       </div>
     </div>
   </section>

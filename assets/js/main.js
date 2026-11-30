@@ -71,6 +71,17 @@ document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
 });
 
+/* ---------- theme toggle ---------- */
+const themeToggle = document.getElementById("themeToggle");
+themeToggle.setAttribute("aria-pressed", document.documentElement.dataset.theme === "light");
+themeToggle.addEventListener("click", () => {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "light" ? "dark" : "light";
+  root.dataset.theme = next;
+  themeToggle.setAttribute("aria-pressed", next === "light");
+  try { localStorage.setItem("ts-theme", next); } catch (e) {}
+});
+
 /* ---------- nav ---------- */
 const nav = document.getElementById("nav");
 const navLinks = document.getElementById("navLinks");
