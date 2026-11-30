@@ -206,22 +206,41 @@ if (heroStats) {
     if (reduced) { el.textContent = target + suffix; return; }
 
     const duration = 1400;
-    const start = performance.now();
+    let startTime, last = -1;
     const tick = (now) => {
-      const p = Math.min((now - start) / duration, 1);
+      if (startTime === undefined) startTime = now;
+      const p = Math.min((now - startTime) / duration, 1);
       const eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = Math.round(eased * target) + suffix;
+      const v = Math.round(eased * target);
+      if (v !== last) { el.textContent = v + suffix; last = v; }
       if (p < 1) requestAnimationFrame(tick);
     };
     el.textContent = "0" + suffix;
     requestAnimationFrame(tick);
   };
 
+  const run = () => counters.forEach(countUp);
+
+  // On first load the WebGL hero scene hogs frames while initializing
+  // (CDN import, JSON parse, shader compile). Wait for its first rendered
+  // frame — marked by the .ready class — so the count stays smooth.
+  const scheduleRun = () => {
+    const scene = document.getElementById("heroScene");
+    if (!scene || scene.classList.contains("ready") || reduced) { run(); return; }
+    const fallback = setTimeout(run, 3000);
+    new MutationObserver((_, mo) => {
+      if (!scene.classList.contains("ready")) return;
+      clearTimeout(fallback);
+      mo.disconnect();
+      requestAnimationFrame(run);
+    }).observe(scene, { attributes: true, attributeFilter: ["class"] });
+  };
+
   const statIO = new IntersectionObserver(
     (entries, obs) => entries.forEach((en) => {
       if (!en.isIntersecting) return;
       obs.disconnect();
-      counters.forEach(countUp);
+      scheduleRun();
     }),
     { threshold: 0.4 }
   );
