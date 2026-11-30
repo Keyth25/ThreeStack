@@ -18,7 +18,7 @@
       <div class="footer-col">
         <h4>Contact</h4>
         <a href="mailto:threestack344@gmail.com">threestack344@gmail.com</a>
-        <a href="tel:+639000000000">+63 900 000 0000</a>
+        <a href="tel:+639916328325">+63 991 632 8325</a>
         <span>Philippines · Remote-first</span>
       </div>
     </div>
