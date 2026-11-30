@@ -43,9 +43,9 @@ function openModal(p) {
     <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
     <div class="m-foot">
       <div class="m-price"><strong>${p.price}</strong><span>one-time · full source code included</span></div>
-      <a class="btn btn-primary" href="mailto:hello@threestack.dev?subject=${encodeURIComponent(
+      <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
         `Inquiry: ${p.name} — ThreeStack`
-      )}">Acquire ${p.name}</a>
+      )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${p.name}</a>
     </div>`;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -69,6 +69,26 @@ modal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key === "Escape") closeModal();
+});
+
+/* ---------- email buttons: open Gmail compose + copy address ---------- */
+const toast = document.getElementById("toast");
+let toastTimer;
+function showToast(msg) {
+  toast.textContent = msg;
+  toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+}
+
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("[data-email]");
+  if (!el) return;
+  const email = el.dataset.email;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(email).catch(() => {});
+  }
+  showToast(`Opening Gmail — ${email} copied to clipboard`);
 });
 
 /* ---------- theme toggle ---------- */

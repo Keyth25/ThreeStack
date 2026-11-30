@@ -489,6 +489,26 @@ html[data-theme="light"] .icon-sun { display: none; }
 .cta-inner > p { color: var(--muted); margin-bottom: 34px; }
 .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
+/* ============ TOAST ============ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translate(-50%, 14px);
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--line-2);
+  background: var(--card-2);
+  color: var(--text);
+  font-size: 0.88rem;
+  box-shadow: var(--shadow-card);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+  z-index: 200;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
 /* ============ FOOTER ============ */
 .footer { border-top: 1px solid var(--line); background: var(--bg-2); }
 .footer-grid {

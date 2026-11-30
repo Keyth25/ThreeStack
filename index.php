@@ -202,7 +202,7 @@ require __DIR__ . '/partials/header.php';
       <h2>Seen a system you want?<br /><span class="grad">Let's make it yours.</span></h2>
       <p>Tell us which system caught your eye and we'll set up a live demo within days — not weeks.</p>
       <div class="cta-actions">
-        <a class="btn btn-primary btn-lg" href="mailto:threestack344@gmail.com?subject=System%20inquiry%20—%20ThreeStack">Email us at threestack344@gmail.com</a>
+        <a class="btn btn-primary btn-lg" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=System%20inquiry%20—%20ThreeStack" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Email us at threestack344@gmail.com</a>
         <a class="btn btn-ghost btn-lg" href="#systems">Back to the catalog</a>
       </div>
     </div>

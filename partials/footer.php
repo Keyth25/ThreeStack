@@ -28,6 +28,9 @@
     </div>
   </footer>
 
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
   <!-- ============ PROJECT MODAL ============ -->
   <div class="modal" id="projectModal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
