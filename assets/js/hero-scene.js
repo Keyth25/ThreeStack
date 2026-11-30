@@ -78,11 +78,23 @@ async function init() {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clock = new THREE.Clock();
 
-  if (reduced) { renderer.render(scene, camera); return; }
+  if (reduced) {
+    renderer.render(scene, camera);
+    container.classList.add('ready');
+    return;
+  }
+
+  // Intro ease — the core scales up and unwinds a spin over ~1.3s
+  const INTRO_TIME = 1.3;
+  let intro = 0;
 
   renderer.setAnimationLoop(() => {
     if (!visible) return;
     const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+
+    intro = Math.min(intro + dt, INTRO_TIME);
+    const k = 1 - Math.pow(1 - intro / INTRO_TIME, 3); // easeOutCubic
+    pivot.scale.setScalar(0.72 + 0.28 * k);
 
     rings.forEach((r, i) => r.userData.pivot.rotation.y += ringSpeeds[i] * dt);
     beacons.forEach((b, i) => b.position.applyAxisAngle(zAxis, beaconSpeeds[i] * dt));
@@ -90,9 +102,10 @@ async function init() {
       stack.rotation.y += 0.18 * dt;
       stack.position.y = Math.sin(t * 0.8) * 0.06;
     }
-    pivot.rotation.y += (tx - pivot.rotation.y) * 0.06;
+    pivot.rotation.y += (tx + (1 - k) * -0.9 - pivot.rotation.y) * 0.06;
     pivot.rotation.x += (ty - pivot.rotation.x) * 0.06;
 
     renderer.render(scene, camera);
+    container.classList.add('ready');
   });
 }
