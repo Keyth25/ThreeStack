@@ -36,9 +36,9 @@ require __DIR__ . '/partials/header.php';
           <a href="#process" class="btn btn-ghost">How acquiring works</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong><?= count($projects) ?>+</strong><span>Ready-made systems</span></div>
-          <div class="stat"><strong>100%</strong><span>Source code included</span></div>
-          <div class="stat"><strong>3</strong><span>Developers, one stack</span></div>
+          <div class="stat"><strong data-count="<?= count($projects) ?>" data-suffix="+"><?= count($projects) ?>+</strong><span>Ready-made systems</span></div>
+          <div class="stat"><strong data-count="100" data-suffix="%">100%</strong><span>Source code included</span></div>
+          <div class="stat"><strong data-count="3">3</strong><span>Developers, one stack</span></div>
         </div>
       </div>
 

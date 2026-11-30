@@ -192,3 +192,38 @@ const io = new IntersectionObserver(
   { threshold: 0.12 }
 );
 document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+
+/* ---------- hero stats count-up ---------- */
+const heroStats = document.querySelector(".hero-stats");
+if (heroStats) {
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const counters = heroStats.querySelectorAll("strong[data-count]");
+
+  const countUp = (el) => {
+    const target = parseInt(el.dataset.count, 10);
+    const suffix = el.dataset.suffix || "";
+    if (isNaN(target)) return;
+    if (reduced) { el.textContent = target + suffix; return; }
+
+    const duration = 1400;
+    const start = performance.now();
+    const tick = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    el.textContent = "0" + suffix;
+    requestAnimationFrame(tick);
+  };
+
+  const statIO = new IntersectionObserver(
+    (entries, obs) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      obs.disconnect();
+      counters.forEach(countUp);
+    }),
+    { threshold: 0.4 }
+  );
+  statIO.observe(heroStats);
+}
