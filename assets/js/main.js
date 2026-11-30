@@ -74,12 +74,33 @@ document.addEventListener("keydown", (e) => {
 /* ---------- theme toggle ---------- */
 const themeToggle = document.getElementById("themeToggle");
 themeToggle.setAttribute("aria-pressed", document.documentElement.dataset.theme === "light");
-themeToggle.addEventListener("click", () => {
+themeToggle.addEventListener("click", (e) => {
   const root = document.documentElement;
   const next = root.dataset.theme === "light" ? "dark" : "light";
-  root.dataset.theme = next;
-  themeToggle.setAttribute("aria-pressed", next === "light");
-  try { localStorage.setItem("ts-theme", next); } catch (e) {}
+  const apply = () => {
+    root.dataset.theme = next;
+    themeToggle.setAttribute("aria-pressed", next === "light");
+    try { localStorage.setItem("ts-theme", next); } catch (err) {}
+  };
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!document.startViewTransition || reduced) { apply(); return; }
+
+  // Circular reveal expanding from the toggle button
+  const r = themeToggle.getBoundingClientRect();
+  const x = e.clientX || r.left + r.width / 2;
+  const y = e.clientY || r.top + r.height / 2;
+  const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+  root.classList.add("theme-switching");
+  const vt = document.startViewTransition(apply);
+  vt.ready.then(() => {
+    root.animate(
+      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
+    );
+  });
+  vt.finished.finally(() => root.classList.remove("theme-switching"));
 });
 
 /* ---------- nav ---------- */
