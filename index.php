@@ -170,7 +170,7 @@ require __DIR__ . '/partials/header.php';
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">The team</span>
-        <h2>Three devs. <span class="grad">One stack.</span></h2>
+        <h2>Three devs. <span class="grad">One powerful stack.</span></h2>
         <p>ThreeStack is the three of us — each owning a layer of every system we ship.</p>
       </div>
       <div class="team-grid">
