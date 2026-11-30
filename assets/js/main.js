@@ -74,6 +74,11 @@ document.addEventListener("keydown", (e) => {
 /* ---------- theme toggle ---------- */
 const themeToggle = document.getElementById("themeToggle");
 themeToggle.setAttribute("aria-pressed", document.documentElement.dataset.theme === "light");
+
+const maskSupported =
+  CSS.supports("mask-image", "radial-gradient(circle 1px at 0px 0px, transparent, black)") ||
+  CSS.supports("-webkit-mask-image", "radial-gradient(circle 1px at 0px 0px, transparent, black)");
+
 themeToggle.addEventListener("click", (e) => {
   const root = document.documentElement;
   const next = root.dataset.theme === "light" ? "dark" : "light";
@@ -84,23 +89,64 @@ themeToggle.addEventListener("click", (e) => {
   };
 
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (!document.startViewTransition || reduced) { apply(); return; }
+  if (reduced) { apply(); return; }
 
-  // Circular reveal expanding from the toggle button
+  document.querySelectorAll(".theme-wipe").forEach((el) => el.remove());
+
   const r = themeToggle.getBoundingClientRect();
   const x = e.clientX || r.left + r.width / 2;
   const y = e.clientY || r.top + r.height / 2;
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+  const styles = getComputedStyle(root);
 
-  root.classList.add("theme-switching");
-  const vt = document.startViewTransition(apply);
-  vt.ready.then(() => {
-    root.animate(
-      { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
-      { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)", pseudoElement: "::view-transition-new(root)" }
-    );
-  });
-  vt.finished.finally(() => root.classList.remove("theme-switching"));
+  const wipe = document.createElement("div");
+  wipe.setAttribute("aria-hidden", "true");
+  const done = () => wipe.remove();
+
+  // Safety net: the overlay must never get stuck covering the screen.
+  setTimeout(() => { if (wipe.isConnected) { apply(); done(); } }, 1200);
+
+  if (maskSupported) {
+    // Cover the screen in the OLD theme color, swap the theme underneath,
+    // then reveal the new theme through a growing hole — same visual as
+    // view transitions but with zero page snapshots.
+    wipe.className = "theme-wipe theme-wipe--hole";
+    wipe.style.background = styles.getPropertyValue("--bg");
+    wipe.style.setProperty("--wx", `${x}px`);
+    wipe.style.setProperty("--wy", `${y}px`);
+    wipe.style.setProperty("--ts-hole", "0px");
+    document.body.appendChild(wipe);
+
+    root.classList.add("theme-switching");
+    apply();
+    requestAnimationFrame(() => root.classList.remove("theme-switching"));
+
+    const start = performance.now();
+    const tick = (now) => {
+      if (!wipe.isConnected) return;
+      const p = Math.min((now - start) / 560, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      wipe.style.setProperty("--ts-hole", `${eased * radius}px`);
+      if (p < 1) requestAnimationFrame(tick); else done();
+    };
+    requestAnimationFrame(tick);
+  } else {
+    // Fallback: expanding solid circle in the new theme's color.
+    wipe.className = "theme-wipe";
+    wipe.style.background = styles.getPropertyValue("--bg-alt");
+    wipe.style.clipPath = `circle(0px at ${x}px ${y}px)`;
+    document.body.appendChild(wipe);
+
+    wipe.animate(
+      { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+      { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "forwards" }
+    ).finished.then(() => {
+      root.classList.add("theme-switching");
+      apply();
+      requestAnimationFrame(() => root.classList.remove("theme-switching"));
+      return wipe.animate({ opacity: [1, 0] }, { duration: 180, fill: "forwards" }).finished;
+    }).then(done).catch(done);
+  }
 });
 
 /* ---------- nav ---------- */

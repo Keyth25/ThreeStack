@@ -25,6 +25,7 @@
   --shadow-card: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
   --shadow-hover: 0 24px 50px -20px rgba(0, 0, 0, 0.55);
   --shadow-modal: 0 40px 90px -20px rgba(0, 0, 0, 0.8);
+  --bg-alt: #eef2f9;
   color-scheme: dark;
 }
 
@@ -47,6 +48,7 @@ html[data-theme="light"] {
   --shadow-card: 0 30px 55px -22px rgba(15, 23, 42, 0.28);
   --shadow-hover: 0 24px 45px -20px rgba(15, 23, 42, 0.25);
   --shadow-modal: 0 40px 90px -20px rgba(15, 23, 42, 0.35);
+  --bg-alt: #0a0e17;
   color-scheme: light;
 }
 
@@ -611,13 +613,17 @@ html[data-theme="light"] .icon-sun { display: none; }
 .reveal.visible { opacity: 1; transform: none; }
 
 /* ============ THEME CIRCULAR TRANSITION ============ */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation: none;
-  mix-blend-mode: normal;
+.theme-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483646;
+  pointer-events: none;
+  will-change: clip-path;
 }
-::view-transition-old(root) { z-index: 1; }
-::view-transition-new(root) { z-index: 2147483646; }
+.theme-wipe--hole {
+  -webkit-mask-image: radial-gradient(circle var(--ts-hole, 0px) at var(--wx, 50%) var(--wy, 50%), transparent 97%, #000 100%);
+  mask-image: radial-gradient(circle var(--ts-hole, 0px) at var(--wx, 50%) var(--wy, 50%), transparent 97%, #000 100%);
+}
 .theme-switching, .theme-switching * { transition: none !important; }
 
 /* ============ RESPONSIVE ============ */
