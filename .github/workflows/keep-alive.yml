@@ -1,12 +1,18 @@
 name: Keep Render awake
 
-# Pings the site every 10 minutes so the Render free-tier instance
+# Pings the site every 5 minutes so the Render free-tier instance
 # never reaches the 15-minute idle timeout and shows the
 # "Welcome to Render" cold-start screen to visitors.
+#
+# IMPORTANT: GitHub's scheduler is best-effort — runs can be delayed
+# or skipped under load, and schedules are auto-disabled after 60
+# days of repo inactivity. For a hard guarantee, also point a free
+# external monitor (cron-job.org, UptimeRobot, ...) at ping.php —
+# a 1-5 minute check interval there fully covers any gaps here.
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch: # lets you run it manually from the Actions tab
 
 jobs:
@@ -14,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping the site
-        run: curl -fsS -o /dev/null -w "ping %{http_code} in %{time_total}s\n" "$PING_URL"
+        run: curl -fsS --retry 3 --retry-all-errors --connect-timeout 20 --max-time 90 -o /dev/null -w "ping %{http_code} in %{time_total}s\n" "$PING_URL"
         env:
           # Replace with your actual Render URL (Render dashboard -> your service -> top of the page)
           PING_URL: https://threestack.onrender.com/ping.php
