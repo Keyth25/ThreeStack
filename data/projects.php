@@ -48,4 +48,23 @@ return [
         'thumb' => 'previews/restaurantbooking/cover.png',
         'preview' => 'previews/restaurantbooking/',
     ],
+    [
+        'id' => 'luminadental',
+        'name' => 'Lumina Dental',
+        'category' => 'web',
+        'tagline' => 'Clinic website with appointment booking',
+        'description' => 'A multi-page dental studio site with a guided appointment flow — patients pick a service, choose a dentist, then grab an open slot. The full system ships with a Cloudflare Workers + D1 backend, staff workspace, and admin panels. The preview runs on built-in demo data.',
+        'features' => [
+            'Guided booking flow: service → dentist → date → time slot',
+            'Live availability grid with occupied-slot handling',
+            'Multi-page site: services, team, FAQ, contact',
+            'Full package includes staff workspace + admin panels',
+            'Cloudflare Workers + D1 backend (demo data in preview)',
+        ],
+        'stack' => ['React', 'Vite', 'Cloudflare Workers', 'D1'],
+        'icon' => 'medical',
+        'accent' => 'cyan',
+        'thumb' => 'previews/luminadental/cover.png',
+        'preview' => 'previews/luminadental/',
+    ],
 ];
