@@ -363,6 +363,8 @@ html[data-theme="light"] .icon-sun { display: none; }
 }
 .sys-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 26px;
   border-radius: var(--radius);
   background: var(--card);
@@ -421,7 +423,7 @@ html[data-theme="light"] .icon-sun { display: none; }
 }
 .sys-card h3 { font-size: 1.22rem; margin-bottom: 4px; }
 .sys-tagline { font-size: 0.86rem; color: var(--cyan); margin-bottom: 12px; }
-.sys-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+.sys-desc { flex-grow: 1; font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
 .sys-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
 .sys-stack span {
   font-size: 0.7rem;
@@ -432,7 +434,7 @@ html[data-theme="light"] .icon-sun { display: none; }
   padding: 3px 10px;
   border-radius: 6px;
 }
-.sys-foot { display: flex; align-items: center; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 16px; }
+.sys-foot { display: flex; align-items: center; justify-content: flex-end; margin-top: auto; border-top: 1px solid var(--line); padding-top: 16px; }
 .sys-view { font-size: 0.82rem; font-weight: 600; color: var(--cyan); display: flex; align-items: center; gap: 5px; }
 .sys-view::after { content: "→"; transition: transform 0.2s; }
 .sys-card:hover .sys-view::after { transform: translateX(4px); }
