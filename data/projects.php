@@ -67,4 +67,23 @@ return [
         'thumb' => 'previews/luminadental/cover.png',
         'preview' => 'previews/luminadental/',
     ],
+    [
+        'id' => 'matchastudio',
+        'name' => 'Matcha Studio',
+        'category' => 'web',
+        'tagline' => 'Matcha café storefront with ordering & accounts',
+        'description' => 'A multi-page specialty matcha café site — guests browse the menu, fill a cart, and check out through a demo payment flow. Registered customers track their orders, an admin dashboard manages products, orders, and bookings, and a store locator and event booking form round out the storefront. Powered by a Supabase backend.',
+        'features' => [
+            'Multi-page storefront: menu, store locator, event booking',
+            'Shopping cart with demo checkout and order receipts',
+            'Customer accounts with login, signup & password reset',
+            'Admin dashboard for products, orders & bookings',
+            'Supabase backend — auth, database & RPC ordering',
+        ],
+        'stack' => ['HTML5', 'CSS3', 'JavaScript', 'Supabase'],
+        'icon' => 'store',
+        'accent' => 'cyan',
+        'thumb' => 'previews/matchastudio/cover.jpg',
+        'preview' => 'previews/matchastudio/',
+    ],
 ];
