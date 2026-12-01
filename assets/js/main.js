@@ -40,8 +40,10 @@ document.getElementById("filters").addEventListener("click", (e) => {
 /* ---------- modal ---------- */
 const modal = document.getElementById("projectModal");
 const modalBody = document.getElementById("modalBody");
+let activeProject = null;
 
 function openModal(p) {
+  activeProject = p;
   modalBody.innerHTML = `
     <div class="m-head">
       <div class="sys-icon ${p.accent}">${ICONS[p.icon] || ICONS.box}</div>
@@ -54,9 +56,13 @@ function openModal(p) {
     <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
     <div class="m-foot">
       <div class="m-price"><strong>${p.price}</strong><span>one-time · full source code included</span></div>
-      <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
-        `Inquiry: ${p.name} — ThreeStack`
-      )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${p.name}</a>
+      <div class="m-actions">
+        ${p.preview ? `<button class="btn btn-ghost" type="button" data-launch-preview>Live preview</button>` : ""}
+        ${p.demo ? `<a class="btn btn-ghost" href="${p.demo}" target="_blank" rel="noopener">Live demo</a>` : ""}
+        <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
+          `Inquiry: ${p.name} — ThreeStack`
+        )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${p.name}</a>
+      </div>
     </div>`;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -67,21 +73,69 @@ function openModal(p) {
 function closeModal() {
   modal.classList.remove("open");
   modal.setAttribute("aria-hidden", "true");
+  activeProject = null;
   document.body.style.overflow = "";
   lenis?.start();
 }
+
+/* ---------- live preview overlay ---------- */
+const previewModal = document.getElementById("previewModal");
+const previewFrame = document.getElementById("previewFrame");
+const previewTitle = document.getElementById("previewTitle");
+const previewOpenTab = document.getElementById("previewOpenTab");
+const previewLoading = document.getElementById("previewLoading");
+let previewTimer;
+
+function openPreview(p) {
+  if (!p.preview) return;
+  clearTimeout(previewTimer);
+  previewTitle.textContent = `${p.name} — live preview`;
+  previewFrame.title = `${p.name} preview`;
+  previewOpenTab.href = p.preview;
+  previewLoading.classList.add("show");
+  previewFrame.src = p.preview;
+  previewModal.classList.add("open");
+  previewModal.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  lenis?.stop();
+}
+
+function closePreview() {
+  if (!previewModal.classList.contains("open")) return;
+  previewModal.classList.remove("open");
+  previewModal.setAttribute("aria-hidden", "true");
+  clearTimeout(previewTimer);
+  // Unload after the fade-out so the story video/audio stops cleanly.
+  previewTimer = setTimeout(() => { previewFrame.src = "about:blank"; }, 260);
+  if (!modal.classList.contains("open")) {
+    document.body.style.overflow = "";
+    lenis?.start();
+  }
+}
+
+previewFrame.addEventListener("load", () => previewLoading.classList.remove("show"));
+previewModal.addEventListener("click", (e) => {
+  if (e.target.closest("[data-preview-close]")) closePreview();
+});
+modalBody.addEventListener("click", (e) => {
+  if (e.target.closest("[data-launch-preview]") && activeProject) openPreview(activeProject);
+});
 
 grid.addEventListener("click", (e) => {
   const card = e.target.closest(".sys-card");
   if (!card) return;
   const p = PROJECTS.find((x) => x.id === card.dataset.id);
-  if (p) openModal(p);
+  if (!p) return;
+  if (e.target.closest(".sys-view") && p.preview) { openPreview(p); return; }
+  openModal(p);
 });
 modal.addEventListener("click", (e) => {
   if (e.target.closest("[data-close]")) closeModal();
 });
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
+  if (e.key !== "Escape") return;
+  if (previewModal.classList.contains("open")) closePreview();
+  else closeModal();
 });
 
 /* ---------- email buttons: open Gmail compose + copy address ---------- */

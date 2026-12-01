@@ -6,6 +6,7 @@ $catLabels = [
     'commerce'   => 'Commerce',
     'management' => 'Management',
     'business'   => 'Business Ops',
+    'web'        => 'Web Experience',
 ];
 
 $glow = [

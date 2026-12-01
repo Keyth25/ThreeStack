@@ -40,6 +40,28 @@
     </div>
   </div>
 
+  <!-- ============ LIVE PREVIEW ============ -->
+  <div class="preview-modal" id="previewModal" aria-hidden="true">
+    <div class="preview-backdrop" data-preview-close></div>
+    <div class="preview-shell" role="dialog" aria-modal="true" aria-label="System preview" data-lenis-prevent>
+      <div class="preview-bar">
+        <div class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span class="pv-url" id="previewTitle">Live preview</span>
+        <div class="pv-actions">
+          <a class="pv-open" id="previewOpenTab" href="#" target="_blank" rel="noopener">
+            Open in new tab
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
+          </a>
+          <button class="pv-close" data-preview-close aria-label="Close preview">×</button>
+        </div>
+      </div>
+      <div class="preview-frame">
+        <div class="preview-loading" id="previewLoading"><span></span></div>
+        <iframe id="previewFrame" title="System preview" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+
   <script>
     const PROJECTS = <?= json_encode($projects, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
     const ICONS = <?= json_encode($icons, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;

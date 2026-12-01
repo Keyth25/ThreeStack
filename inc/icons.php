@@ -12,4 +12,5 @@ return [
     'medical' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-4.6-9.3-9A5.5 5.5 0 0112 6.5 5.5 5.5 0 0121.3 12C19 16.4 12 21 12 21z"/><path d="M12 9v6M9 12h6"/></svg>',
     'store' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7l1.5-4h13L20 7"/><path d="M4 7h16v3a2.7 2.7 0 01-5.3 0A2.7 2.7 0 019.3 10 2.7 2.7 0 014 10V7z"/><path d="M5 12v8h14v-8M9 20v-5h6v5"/></svg>',
     'ticket' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8a2 2 0 002-2h12a2 2 0 002 2v2a2 2 0 000 4v2a2 2 0 00-2 2H6a2 2 0 00-2-2v-2a2 2 0 000-4V8z"/><path d="M13 7v2M13 12v2M13 17v1" stroke-dasharray="2 3"/></svg>',
+    'book' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/><path d="M9 8h7"/></svg>',
 ];
