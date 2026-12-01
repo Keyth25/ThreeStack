@@ -3,10 +3,7 @@ $projects = require __DIR__ . '/data/projects.php';
 $icons    = require __DIR__ . '/inc/icons.php';
 
 $catLabels = [
-    'commerce'   => 'Commerce',
-    'management' => 'Management',
-    'business'   => 'Business Ops',
-    'web'        => 'Web Experience',
+    'web' => 'Web Experience',
 ];
 
 $glow = [
