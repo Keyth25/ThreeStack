@@ -11,3 +11,6 @@ desktop.ini
 # Logs / temp
 *.log
 *.tmp
+
+# Local project copy (removed from repo)
+little-library/
