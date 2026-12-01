@@ -55,7 +55,7 @@ function openModal(p) {
     <p class="m-label">Built with</p>
     <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
     <div class="m-foot">
-      <div class="m-price"><strong>${p.price}</strong><span>one-time · full source code included</span></div>
+      <div class="m-price"><span>one-time · full source code included</span></div>
       <div class="m-actions">
         ${p.preview ? `<button class="btn btn-ghost" type="button" data-launch-preview>Live preview</button>` : ""}
         ${p.demo ? `<a class="btn btn-ghost" href="${p.demo}" target="_blank" rel="noopener">Live demo</a>` : ""}
@@ -111,7 +111,7 @@ function openPreview(p) {
     <p class="m-label">Built with</p>
     <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
     <div class="pv-info-foot">
-      <div class="m-price"><strong>${p.price}</strong><span>one-time · full source code included</span></div>
+      <div class="m-price"><span>one-time · full source code included</span></div>
       <a class="pv-ext" href="${p.preview}" target="_blank" rel="noopener">Open in new tab ↗</a>
     </div>`;
   previewLoading.classList.add("show");

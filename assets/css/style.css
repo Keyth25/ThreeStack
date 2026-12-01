@@ -432,8 +432,7 @@ html[data-theme="light"] .icon-sun { display: none; }
   padding: 3px 10px;
   border-radius: 6px;
 }
-.sys-foot { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; }
-.sys-price { font-family: var(--font-head); font-weight: 600; font-size: 0.92rem; }
+.sys-foot { display: flex; align-items: center; justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 16px; }
 .sys-view { font-size: 0.82rem; font-weight: 600; color: var(--cyan); display: flex; align-items: center; gap: 5px; }
 .sys-view::after { content: "→"; transition: transform 0.2s; }
 .sys-card:hover .sys-view::after { transform: translateX(4px); }
@@ -646,7 +645,6 @@ html[data-theme="light"] .icon-sun { display: none; }
   border-top: 1px solid var(--line);
   padding-top: 22px;
 }
-.m-price strong { display: block; font-family: var(--font-head); font-size: 1.15rem; }
 .m-price span { font-size: 0.78rem; color: var(--muted); }
 .m-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 

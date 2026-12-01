@@ -125,7 +125,6 @@ require __DIR__ . '/partials/header.php';
           <p class="sys-desc"><?= h($p['description']) ?></p>
           <div class="sys-stack"><?php foreach ($p['stack'] as $t): ?><span><?= h($t) ?></span><?php endforeach; ?></div>
           <div class="sys-foot">
-            <span class="sys-price"><?= h($p['price']) ?></span>
             <span class="sys-view">View system</span>
           </div>
         </article>
