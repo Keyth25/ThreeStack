@@ -82,16 +82,38 @@ function closeModal() {
 const previewModal = document.getElementById("previewModal");
 const previewFrame = document.getElementById("previewFrame");
 const previewTitle = document.getElementById("previewTitle");
-const previewOpenTab = document.getElementById("previewOpenTab");
+const previewInfoBtn = document.getElementById("previewInfoBtn");
+const previewInfoPanel = document.getElementById("previewInfoPanel");
+const previewInfoBody = document.getElementById("previewInfoBody");
 const previewLoading = document.getElementById("previewLoading");
 let previewTimer;
+
+function setInfoOpen(open) {
+  previewInfoPanel.classList.toggle("open", open);
+  previewInfoPanel.setAttribute("aria-hidden", String(!open));
+  previewInfoBtn.setAttribute("aria-pressed", String(open));
+}
 
 function openPreview(p) {
   if (!p.preview) return;
   clearTimeout(previewTimer);
+  setInfoOpen(false);
   previewTitle.textContent = `${p.name} — live preview`;
   previewFrame.title = `${p.name} preview`;
-  previewOpenTab.href = p.preview;
+  previewInfoBody.innerHTML = `
+    <div class="m-head">
+      <div class="sys-icon ${p.accent}">${ICONS[p.icon] || ICONS.box}</div>
+      <div><h3>${p.name}</h3><p class="sys-tagline" style="margin:0">${p.tagline}</p></div>
+    </div>
+    <p class="m-desc">${p.description}</p>
+    <p class="m-label">What's inside</p>
+    <ul class="m-features">${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+    <p class="m-label">Built with</p>
+    <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
+    <div class="pv-info-foot">
+      <div class="m-price"><strong>${p.price}</strong><span>one-time · full source code included</span></div>
+      <a class="pv-ext" href="${p.preview}" target="_blank" rel="noopener">Open in new tab ↗</a>
+    </div>`;
   previewLoading.classList.add("show");
   previewFrame.src = p.preview;
   previewModal.classList.add("open");
@@ -113,6 +135,8 @@ function closePreview() {
   }
 }
 
+previewInfoBtn.addEventListener("click", () => setInfoOpen(!previewInfoPanel.classList.contains("open")));
+document.getElementById("previewInfoClose").addEventListener("click", () => setInfoOpen(false));
 previewFrame.addEventListener("load", () => previewLoading.classList.remove("show"));
 previewModal.addEventListener("click", (e) => {
   if (e.target.closest("[data-preview-close]")) closePreview();
@@ -134,7 +158,8 @@ modal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  if (previewModal.classList.contains("open")) closePreview();
+  if (previewInfoPanel.classList.contains("open")) setInfoOpen(false);
+  else if (previewModal.classList.contains("open")) closePreview();
   else closeModal();
 });
 

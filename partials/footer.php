@@ -48,16 +48,23 @@
         <div class="pv-dots" aria-hidden="true"><i></i><i></i><i></i></div>
         <span class="pv-url" id="previewTitle">Live preview</span>
         <div class="pv-actions">
-          <a class="pv-open" id="previewOpenTab" href="#" target="_blank" rel="noopener">
-            Open in new tab
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg>
-          </a>
+          <button class="pv-open" id="previewInfoBtn" type="button" aria-pressed="false">
+            System info
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </button>
           <button class="pv-close" data-preview-close aria-label="Close preview">×</button>
         </div>
       </div>
       <div class="preview-frame">
         <div class="preview-loading" id="previewLoading"><span></span></div>
         <iframe id="previewFrame" title="System preview" loading="lazy"></iframe>
+        <aside class="pv-info-panel" id="previewInfoPanel" aria-hidden="true">
+          <div class="pv-info-head">
+            <h3>System info</h3>
+            <button class="pv-close" id="previewInfoClose" aria-label="Close info">×</button>
+          </div>
+          <div class="pv-info-body" id="previewInfoBody"></div>
+        </aside>
       </div>
     </div>
   </div>
