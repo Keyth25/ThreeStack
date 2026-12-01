@@ -27,6 +27,7 @@ return [
         'price' => 'From ₱20,000',
         'icon' => 'book',
         'accent' => 'pink',
+        'thumb' => 'previews/littlelibrary/cover.jpg',
         'preview' => 'previews/littlelibrary/',
     ],
 ];

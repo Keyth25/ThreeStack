@@ -113,6 +113,9 @@ require __DIR__ . '/partials/header.php';
       <div class="systems-grid" id="systemsGrid">
         <?php foreach ($projects as $p): ?>
         <article class="sys-card reveal" data-id="<?= h($p['id']) ?>" data-cat="<?= h($p['category']) ?>" style="--glow:<?= $glow[$p['accent']] ?? $glow['cyan'] ?>">
+          <?php if (!empty($p['thumb'])): ?>
+          <div class="sys-thumb"><img src="<?= h($p['thumb']) ?>" alt="<?= h($p['name']) ?> preview" loading="lazy" /></div>
+          <?php endif; ?>
           <div class="sys-top">
             <div class="sys-icon <?= h($p['accent']) ?>"><?= $icons[$p['icon']] ?? $icons['box'] ?></div>
             <span class="sys-cat"><?= h($catLabels[$p['category']] ?? $p['category']) ?></span>
