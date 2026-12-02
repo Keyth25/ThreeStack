@@ -19,7 +19,6 @@
         <h4>Contact</h4>
         <a href="mailto:threestack344@gmail.com">threestack344@gmail.com</a>
         <a href="tel:+639916328325">+63 991 632 8325</a>
-        <span>Philippines · Remote-first</span>
         <div class="footer-socials">
           <a href="https://www.facebook.com/profile.php?id=61597028880521" target="_blank" rel="noopener" aria-label="Facebook">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
