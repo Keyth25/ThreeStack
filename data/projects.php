@@ -86,4 +86,23 @@ return [
         'thumb' => 'previews/matchastudio/cover.jpg',
         'preview' => 'previews/matchastudio/',
     ],
+    [
+        'id' => 'brewandco',
+        'name' => 'Brew & Co.',
+        'category' => 'web',
+        'tagline' => 'Coffee shop site with cart & demo checkout',
+        'description' => 'A cozy neighborhood café storefront — guests browse a filterable menu of coffees and pastries, build an order in a slide-out cart, and check out through a demo form with an order summary. A single config object rebrands the whole site.',
+        'features' => [
+            'Filterable menu grid rendered from a product catalog',
+            'Slide-out cart with quantity controls and running total',
+            'Checkout modal with order summary and order-type field',
+            'Site-wide branding driven by one config object',
+            'Static single page — deploys anywhere',
+        ],
+        'stack' => ['HTML5', 'CSS3', 'JavaScript'],
+        'icon' => 'store',
+        'accent' => 'pink',
+        'thumb' => 'previews/brewandco/cover.png',
+        'preview' => 'previews/brewandco/',
+    ],
 ];
