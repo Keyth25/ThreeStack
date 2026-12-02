@@ -554,6 +554,8 @@ html[data-theme="light"] .icon-sun { display: none; }
   font-size: 0.82rem;
   color: var(--muted);
 }
+.footer-socials { display: flex; gap: 14px; margin-top: 6px; }
+.footer-socials svg { width: 20px; height: 20px; display: block; }
 
 /* ============ MODAL ============ */
 .modal {
