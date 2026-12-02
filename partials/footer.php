@@ -73,6 +73,9 @@
     const PROJECTS = <?= json_encode($projects, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
     const ICONS = <?= json_encode($icons, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_SLASHES) ?>;
   </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/supabase-config.js?v=<?= filemtime(__DIR__ . '/../assets/js/supabase-config.js') ?>"></script>
+  <script src="assets/js/supabase.js?v=<?= filemtime(__DIR__ . '/../assets/js/supabase.js') ?>"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.29/dist/lenis.min.js"></script>
   <script src="assets/js/main.js?v=<?= filemtime(__DIR__ . '/../assets/js/main.js') ?>"></script>
   <script type="module" src="assets/js/hero-scene.js?v=<?= filemtime(__DIR__ . '/../assets/js/hero-scene.js') ?>"></script>

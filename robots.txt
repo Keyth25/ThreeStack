@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /previews/
+Disallow: /ping.php
+
+Sitemap: https://threestack.onrender.com/sitemap.xml

@@ -1,11 +1,65 @@
+<?php
+$siteName  = 'ThreeStack';
+$siteUrl   = 'https://threestack.onrender.com';
+$pageTitle = $pageTitle ?? 'ThreeStack — Systems Built to Be Yours';
+$pageDesc  = $pageDesc  ?? 'ThreeStack is a freelance team that builds complete, ready-to-acquire systems — POS, inventory, booking, management, and more. Browse our work. Make it yours.';
+$pagePath  = $pagePath  ?? '/';
+$pageType  = $pageType  ?? 'website';
+$pageImage = $pageImage ?? '/assets/img/og-cover.png';
+$pageUrl   = $siteUrl . $pagePath;
+$pageImage = str_starts_with($pageImage, 'http') ? $pageImage : $siteUrl . $pageImage;
+$e = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
+
+$jsonLdOrg = [
+    '@context' => 'https://schema.org',
+    '@graph' => [
+        [
+            '@type' => 'Organization',
+            '@id'   => $siteUrl . '/#org',
+            'name'  => $siteName,
+            'url'   => $siteUrl . '/',
+            'logo'  => $siteUrl . '/assets/img/logo.png',
+            'email' => 'threestack344@gmail.com',
+            'telephone' => '+63-991-632-8325',
+            'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'PH'],
+        ],
+        [
+            '@type' => 'WebSite',
+            '@id'   => $siteUrl . '/#website',
+            'url'   => $siteUrl . '/',
+            'name'  => $siteName,
+            'publisher' => ['@id' => $siteUrl . '/#org'],
+        ],
+    ],
+];
+?>
 <!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="dark light" />
-  <title>ThreeStack — Systems Built to Be Yours</title>
-  <meta name="description" content="ThreeStack is a freelance team that builds complete, ready-to-acquire systems — POS, inventory, booking, management, and more. Browse our work. Make it yours." />
+  <meta name="theme-color" content="#0a0e17" />
+  <title><?= $e($pageTitle) ?></title>
+  <meta name="description" content="<?= $e($pageDesc) ?>" />
+  <link rel="canonical" href="<?= $e($pageUrl) ?>" />
+
+  <meta property="og:type" content="<?= $e($pageType) ?>" />
+  <meta property="og:site_name" content="<?= $e($siteName) ?>" />
+  <meta property="og:title" content="<?= $e($pageTitle) ?>" />
+  <meta property="og:description" content="<?= $e($pageDesc) ?>" />
+  <meta property="og:url" content="<?= $e($pageUrl) ?>" />
+  <meta property="og:image" content="<?= $e($pageImage) ?>" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="ThreeStack — Systems Built to Be Yours" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="<?= $e($pageTitle) ?>" />
+  <meta name="twitter:description" content="<?= $e($pageDesc) ?>" />
+  <meta name="twitter:image" content="<?= $e($pageImage) ?>" />
+
+  <script type="application/ld+json"><?= json_encode($jsonLdOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("ts-theme") ||

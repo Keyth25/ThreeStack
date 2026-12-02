@@ -209,4 +209,20 @@ require __DIR__ . '/partials/header.php';
   </section>
 </main>
 
+<?php
+$systemList = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'ThreeStack system catalog', 'itemListElement' => []];
+foreach ($projects as $i => $p) {
+    $item = [
+        '@type' => 'SoftwareApplication',
+        'name' => $p['name'],
+        'description' => $p['description'],
+        'applicationCategory' => 'WebApplication',
+    ];
+    if (!empty($p['preview'])) $item['url']   = $siteUrl . '/' . ltrim($p['preview'], '/');
+    if (!empty($p['thumb']))   $item['image'] = $siteUrl . '/' . ltrim($p['thumb'], '/');
+    $systemList['itemListElement'][] = ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $item];
+}
+?>
+<script type="application/ld+json"><?= json_encode($systemList, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+
 <?php require __DIR__ . '/partials/footer.php'; ?>
