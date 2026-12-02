@@ -17,6 +17,7 @@ $jsonLdOrg = [
             '@type' => 'Organization',
             '@id'   => $siteUrl . '/#org',
             'name'  => $siteName,
+            'alternateName' => 'Three Stack',
             'url'   => $siteUrl . '/',
             'logo'  => $siteUrl . '/assets/img/logo.png',
             'email' => 'threestack344@gmail.com',
