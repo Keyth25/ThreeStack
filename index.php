@@ -62,7 +62,7 @@ require __DIR__ . '/partials/header.php';
     <div class="container hero-grid">
       <div class="hero-copy">
         <span class="badge"><i class="dot"></i> Custom websites · Ready-made systems</span>
-        <h1>Custom websites for your business.<br /><span class="grad">Ready-made systems you can own.</span></h1>
+        <h1>Custom websites.<br /><span class="grad">Systems you own.</span></h1>
         <p>
           ThreeStack is a team of three developers. We design and build custom
           websites that help your customers take the next step, whether that's
