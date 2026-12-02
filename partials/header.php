@@ -51,6 +51,8 @@ $jsonLdOrg = [
   <meta property="og:description" content="<?= $e($pageDesc) ?>" />
   <meta property="og:url" content="<?= $e($pageUrl) ?>" />
   <meta property="og:image" content="<?= $e($pageImage) ?>" />
+  <meta property="og:image:secure_url" content="<?= $e($pageImage) ?>" />
+  <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="ThreeStack — Custom Websites & Ready-Made Systems" />
