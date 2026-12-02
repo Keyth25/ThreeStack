@@ -1,0 +1,13 @@
+{
+  "name": "ThreeStack — Custom Websites & Ready-Made Systems",
+  "short_name": "ThreeStack",
+  "description": "ThreeStack is a team of three developers. We build custom websites and complete business systems you can try in a live demo and buy with the full source code.",
+  "start_url": ".",
+  "icons": [
+    { "src": "assets/img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#0a0e17",
+  "background_color": "#0a0e17",
+  "display": "browser"
+}
