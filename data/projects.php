@@ -105,4 +105,23 @@ return [
         'thumb' => 'previews/brewandco/cover.png',
         'preview' => 'previews/brewandco/',
     ],
+    [
+        'id' => 'watch',
+        'name' => 'Timeless Precision',
+        'category' => 'web',
+        'tagline' => 'Luxury watch storefront with cart & filtering',
+        'description' => 'An elegant timepiece boutique — visitors browse a filterable collection of watches, quick-view each piece in a modal, and build a shopping bag that persists between visits. Gold-accented serif styling with a testimonial carousel and demo checkout.',
+        'features' => [
+            'Filterable collection: Men\'s, Women\'s, Classic, Sport, Limited Edition',
+            'Live search bar across the product catalog',
+            'Product quick-view modal with details and pricing',
+            'Slide-out shopping bag with quantity controls, saved to localStorage',
+            'Demo checkout flow with order confirmation',
+        ],
+        'stack' => ['React', 'Vite', 'CSS3'],
+        'icon' => 'store',
+        'accent' => 'violet',
+        'thumb' => 'previews/watch/cover.jpg',
+        'preview' => 'previews/watch/',
+    ],
 ];
