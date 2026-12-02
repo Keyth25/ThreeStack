@@ -1,8 +1,8 @@
 <?php
 $siteName  = 'ThreeStack';
 $siteUrl   = 'https://threestack.onrender.com';
-$pageTitle = $pageTitle ?? 'ThreeStack — Systems Built to Be Yours';
-$pageDesc  = $pageDesc  ?? 'ThreeStack is a freelance team that builds complete, ready-to-acquire systems — POS, inventory, booking, management, and more. Browse our work. Make it yours.';
+$pageTitle = $pageTitle ?? 'ThreeStack — Custom Websites & Ready-Made Systems';
+$pageDesc  = $pageDesc  ?? 'ThreeStack is a team of three developers. We build custom websites that help your customers take the next step, and complete business systems you can try in a live demo and buy with the full source code.';
 $pagePath  = $pagePath  ?? '/';
 $pageType  = $pageType  ?? 'website';
 $pageImage = $pageImage ?? '/assets/img/og-cover.png';
@@ -53,7 +53,7 @@ $jsonLdOrg = [
   <meta property="og:image" content="<?= $e($pageImage) ?>" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="ThreeStack — Systems Built to Be Yours" />
+  <meta property="og:image:alt" content="ThreeStack — Custom Websites & Ready-Made Systems" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="<?= $e($pageTitle) ?>" />
@@ -91,7 +91,8 @@ $jsonLdOrg = [
         <a href="#systems">Systems</a>
         <a href="#process">Process</a>
         <a href="#team">Team</a>
-        <a href="#contact" class="nav-cta">Acquire a System</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="nav-cta">Request a Quote</a>
       </nav>
       <div class="nav-actions">
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark and light mode" aria-pressed="false">

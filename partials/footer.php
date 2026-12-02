@@ -6,7 +6,7 @@
           <img src="assets/img/logo.png" alt="ThreeStack" class="brand-logo logo-dark" height="48" />
           <img src="assets/img/logo-light.png" alt="ThreeStack" class="brand-logo logo-light" height="48" />
         </a>
-        <p>Freelance-built systems, acquired outright. No subscriptions, no lock-in — just software that becomes yours.</p>
+        <p>Custom websites for your business, and ready-made systems you can own — full source code included, no subscriptions.</p>
       </div>
       <div class="footer-col">
         <h4>Explore</h4>
@@ -14,6 +14,7 @@
         <a href="#systems">Systems</a>
         <a href="#process">Process</a>
         <a href="#team">Team</a>
+        <a href="#faq">FAQ</a>
       </div>
       <div class="footer-col">
         <h4>Contact</h4>
