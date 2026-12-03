@@ -1,26 +1,65 @@
 name: Keep Render awake
 
-# Pings the site every 5 minutes so the Render free-tier instance
-# never reaches the 15-minute idle timeout and shows the
-# "Welcome to Render" cold-start screen to visitors.
+# Why this design:
+# GitHub's cron scheduler is best-effort — a */5 schedule was observed
+# running only ~once per DAY on this repo, letting the Render free-tier
+# instance sleep and show the cold-start screen to visitors.
 #
-# IMPORTANT: GitHub's scheduler is best-effort — runs can be delayed
-# or skipped under load, and schedules are auto-disabled after 60
-# days of repo inactivity. For a hard guarantee, also point a free
-# external monitor (cron-job.org, UptimeRobot, ...) at ping.php —
-# a 1-5 minute check interval there fully covers any gaps here.
+# Instead, each run pings the site every 4 minutes for ~5h40m, then
+# dispatches the next run via the API (workflow_dispatch triggered by
+# GITHUB_TOKEN IS allowed, unlike push events). That forms a continuous
+# chain. The 6-hourly schedule is only a backstop that restarts the
+# chain if a handoff ever fails.
+#
+# NOTE: this relies on the repo being PUBLIC (unlimited free Actions
+# minutes). If the repo ever goes private, remove this workflow and use
+# an external monitor instead — ~24h/day of runner time would burn
+# through the private-repo free minutes immediately.
+#
+# Even more bulletproof: also point a free monitor at ping.php —
+# cron-job.org (1-min interval) or UptimeRobot (5-min). With two
+# independent pingers, a gap large enough to sleep is near-impossible.
 
 on:
   schedule:
-    - cron: "*/5 * * * *"
-  workflow_dispatch: # lets you run it manually from the Actions tab
+    - cron: "13 */6 * * *" # backstop: restarts the chain if it dies
+  workflow_dispatch:       # manual start + used by the chain handoff
+
+permissions:
+  actions: write # needed so the run can dispatch its successor
+
+concurrency:
+  group: keep-alive-ping
+  cancel-in-progress: false # serialize runs; never two chains at once
+
+env:
+  PING_URL: https://threestack.onrender.com/ping.php
 
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 355 # GitHub hard limit is 360; stay under it
     steps:
-      - name: Ping the site
-        run: curl -fsS --retry 3 --retry-all-errors --connect-timeout 20 --max-time 90 -o /dev/null -w "ping %{http_code} in %{time_total}s\n" "$PING_URL"
+      - name: Ping every 4 minutes for ~5h40m
+        run: |
+          end=$((SECONDS + 20400))
+          while [ "$SECONDS" -lt "$end" ]; do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" \
+              --retry 3 --retry-all-errors \
+              --connect-timeout 20 --max-time 90 "$PING_URL" || echo "curl-failed")
+            echo "$(date -u +%FT%TZ) ping -> $code"
+            sleep 240
+          done
+
+      - name: Hand off to the next run
+        if: always() # still chain even if the ping loop timed out
         env:
-          # Replace with your actual Render URL (Render dashboard -> your service -> top of the page)
-          PING_URL: https://threestack.onrender.com/ping.php
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/keep-alive.yml/dispatches" \
+            -d '{"ref":"main"}'
+          echo "next run dispatched"
