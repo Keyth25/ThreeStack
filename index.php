@@ -3,7 +3,11 @@ $projects = require __DIR__ . '/data/projects.php';
 $icons    = require __DIR__ . '/inc/icons.php';
 
 $catLabels = [
-    'web' => 'Web Experience',
+    'web' => 'Web Experiences',
+];
+
+$catIcons = [
+    'web' => 'monitor',
 ];
 
 $glow = [
@@ -11,6 +15,8 @@ $glow = [
     'violet' => 'rgba(139,92,246,0.14)',
     'pink'   => 'rgba(244,114,182,0.12)',
 ];
+
+$checkSvg = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#22c55e"/><path d="M8.2 12.4l2.4 2.4 5-5" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 $faqs = [
     [
@@ -56,35 +62,39 @@ function h($s) { return htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8'); }
 require __DIR__ . '/partials/header.php';
 ?>
 
-<main>
+<main id="main">
   <!-- ============ HERO ============ -->
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div class="hero-copy">
-        <span class="badge"><i class="dot"></i> Custom websites · Ready-made systems</span>
-        <h1>Custom websites.<br /><span class="grad">Systems you own.</span></h1>
+        <span class="badge"><i class="dot"></i> Custom websites • Ready-made systems</span>
+        <h1><span class="h-nowrap">Custom websites.</span><br /><span class="grad">Systems you own.</span></h1>
         <p>
           ThreeStack is a team of three developers. We design and build custom
-          websites that help your customers take the next step, whether that's
-          exploring your menu, booking a visit, or asking for a quote. We also
-          build complete business systems you can try in a live demo and buy
-          with the full source code.
+          websites that help your business thrive — fast, secure, and scalable.
+          Whether it's exploring your menu, booking a visit, or asking for a
+          quote, we also build complete business systems you can try in a live
+          demo and buy with the full source code.
         </p>
         <div class="hero-actions">
-          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=Website%20quote%20request%20—%20ThreeStack" target="_blank" rel="noopener" class="btn btn-primary" data-email="threestack344@gmail.com">Request a website quote</a>
-          <a href="#systems" class="btn btn-ghost">Browse ready-made systems</a>
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=Website%20quote%20request%20—%20ThreeStack" target="_blank" rel="noopener" class="btn btn-primary" data-email="threestack344@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>Request a website quote <svg class="ic-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <a href="#systems" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>Browse ready-made systems</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><strong data-count="<?= count($projects) ?>" data-suffix="+"><?= count($projects) ?>+</strong><span>Ready-made systems</span></div>
-          <div class="stat"><strong data-count="100" data-suffix="%">100%</strong><span>Source code with every catalog system</span></div>
-          <div class="stat"><strong data-count="3">3</strong><span>Developers</span></div>
+          <div class="stat"><span class="stat-icon si-blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></span><div><strong data-count="<?= count($projects) ?>" data-suffix="+"><?= count($projects) ?>+</strong><span>Ready-made systems</span></div></div>
+          <div class="stat"><span class="stat-icon si-violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><div><strong data-count="100" data-suffix="%">100%</strong><span>Secure code with assured quality</span></div></div>
+          <div class="stat"><span class="stat-icon si-cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><div><strong data-count="3">3</strong><span>Developers</span></div></div>
         </div>
       </div>
 
       <div class="hero-visual" aria-hidden="true">
         <div class="hero-scene" id="heroScene"></div>
+        <span class="scene-chip chip-1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>Live preview</span>
+        <span class="scene-chip chip-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>Full source code</span>
+        <span class="scene-chip chip-3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>One-time purchase</span>
       </div>
     </div>
+    <a class="scroll-cue" href="#about" aria-label="Scroll to explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></a>
   </section>
 
   <!-- ============ TECH STRIP ============ -->
@@ -146,27 +156,62 @@ require __DIR__ . '/partials/header.php';
         <p>Open a system to see what it does, which features are included, and how it was built. Want a closer look? Ask for a live demo of the workflow that matters most to your team.</p>
       </div>
       <div class="filters reveal" id="filters">
-        <button class="filter-btn active" data-filter="all">All systems</button>
+        <button class="filter-btn active" data-filter="all"><?= $icons['grid'] ?> All Systems</button>
         <?php foreach ($catLabels as $key => $label): ?>
-        <button class="filter-btn" data-filter="<?= h($key) ?>"><?= h($label) ?></button>
+        <button class="filter-btn" data-filter="<?= h($key) ?>"><?= $icons[$catIcons[$key] ?? 'box'] ?> <?= h($label) ?></button>
         <?php endforeach; ?>
+        <span class="filters-note"><?= $icons['sparkle'] ?> Powering Your Digital Future</span>
       </div>
       <div class="systems-grid" id="systemsGrid">
-        <?php foreach ($projects as $p): ?>
-        <article class="sys-card reveal" data-id="<?= h($p['id']) ?>" data-cat="<?= h($p['category']) ?>" style="--glow:<?= $glow[$p['accent']] ?? $glow['cyan'] ?>">
+        <?php foreach ($projects as $p):
+          $tone    = $p['tone'] ?? 'cyan';
+          $ctaTone = $p['cta_tone'] ?? $tone;
+          $mailTo  = 'https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=';
+          $mAcquire = $mailTo . rawurlencode("Inquiry: {$p['name']} — ThreeStack");
+          $mSub     = $mailTo . rawurlencode("Subscribe: {$p['name']} — ThreeStack");
+          $mAsk     = $mailTo . rawurlencode("Question: {$p['name']} — ThreeStack");
+          $mDemo    = $mailTo . rawurlencode("Demo request: {$p['name']} — ThreeStack");
+        ?>
+        <article class="sys-card tone-<?= h($tone) ?> cta-<?= h($ctaTone) ?> reveal" data-id="<?= h($p['id']) ?>" data-cat="<?= h($p['category']) ?>" style="--glow:<?= $glow[$p['accent']] ?? $glow['cyan'] ?>">
           <?php if (!empty($p['thumb'])): ?>
-          <div class="sys-thumb"><img src="<?= h($p['thumb']) ?>" alt="<?= h($p['name']) ?> preview" loading="lazy" /></div>
-          <?php endif; ?>
-          <div class="sys-top">
-            <div class="sys-icon <?= h($p['accent']) ?>"><?= $icons[$p['icon']] ?? $icons['box'] ?></div>
-            <span class="sys-cat"><?= h($catLabels[$p['category']] ?? $p['category']) ?></span>
+          <div class="sys-thumb">
+            <img src="<?= h($p['thumb']) ?>" alt="<?= h($p['name']) ?> preview" loading="lazy" />
+            <?php if (!empty($p['badge'])): ?>
+            <span class="sys-badge b-<?= h($p['badge_tone'] ?? 'violet') ?><?= ($p['badge_side'] ?? '') === 'right' ? ' right' : '' ?>"><?= $icons[$p['badge_icon'] ?? 'star'] ?? $icons['star'] ?> <?= h($p['badge']) ?></span>
+            <?php endif; ?>
           </div>
-          <h3><?= h($p['name']) ?></h3>
-          <p class="sys-tagline"><?= h($p['tagline']) ?></p>
-          <p class="sys-desc"><?= h($p['description']) ?></p>
-          <div class="sys-stack"><?php foreach ($p['stack'] as $t): ?><span><?= h($t) ?></span><?php endforeach; ?></div>
-          <div class="sys-foot">
-            <span class="sys-view">View system</span>
+          <?php endif; ?>
+          <div class="sys-body">
+            <div class="sys-icon"><?= $icons[$p['icon']] ?? $icons['box'] ?></div>
+            <h3><?= h($p['name']) ?></h3>
+            <p class="sys-sub"><?= h($p['subtitle'] ?? $p['tagline']) ?></p>
+            <p class="sys-desc"><?= h($p['description']) ?></p>
+            <?php if (!empty($p['pills'])): ?>
+            <div class="sys-pills">
+              <?php foreach ($p['pills'] as $pill): ?>
+              <span class="sys-pill"><?= $icons[$pill[0]] ?? $icons['box'] ?><?= h($pill[1]) ?></span>
+              <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+            <ul class="sys-checks">
+              <?php foreach (array_slice($p['features'], 0, 3) as $f): ?>
+              <li><?= $checkSvg ?><?= h($f) ?></li>
+              <?php endforeach; ?>
+            </ul>
+            <div class="sys-buy">
+              <div class="sys-cta-wrap">
+                <button class="sys-cta" type="button" data-card-menu aria-haspopup="true" aria-expanded="false"><?= h($p['cta'] ?? 'Options') ?> <svg class="cta-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+                <div class="sys-menu" role="menu">
+                  <button type="button" role="menuitem" data-menu-preview><?= $icons['play'] ?> Try It Now</button>
+                  <a role="menuitem" href="<?= h($mAcquire) ?>" target="_blank" rel="noopener" data-email="threestack344@gmail.com"><?= $icons['bag'] ?> Acquire This System</a>
+                  <a role="menuitem" href="<?= h($mSub) ?>" target="_blank" rel="noopener" data-email="threestack344@gmail.com"><?= $icons['card'] ?> Subscribe Now</a>
+                  <a role="menuitem" href="<?= h($mAsk) ?>" target="_blank" rel="noopener" data-email="threestack344@gmail.com"><?= $icons['chat'] ?> Ask About This System</a>
+                  <a role="menuitem" href="<?= h($mDemo) ?>" target="_blank" rel="noopener" data-email="threestack344@gmail.com"><?= $icons['calendar'] ?> Book a Live Demo</a>
+                  <span class="sys-menu-sep" aria-hidden="true"></span>
+                  <button type="button" role="menuitem" data-menu-details><?= $icons['grid'] ?> System Details</button>
+                </div>
+              </div>
+            </div>
           </div>
         </article>
         <?php endforeach; ?>

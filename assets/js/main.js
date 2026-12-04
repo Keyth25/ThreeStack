@@ -16,14 +16,27 @@ if (lenis) {
 
 const grid = document.getElementById("systemsGrid");
 
-/* ---------- card spotlight follows cursor ---------- */
+/* ---------- card spotlight + tilt follows cursor ---------- */
+const fineHover = matchMedia("(hover: hover) and (pointer: fine)").matches && !reducedMotion;
 grid.addEventListener("pointermove", (e) => {
   const card = e.target.closest(".sys-card");
   if (!card) return;
   const r = card.getBoundingClientRect();
-  card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  card.style.setProperty("--my", `${e.clientY - r.top}px`);
+  const px = e.clientX - r.left, py = e.clientY - r.top;
+  card.style.setProperty("--mx", `${px}px`);
+  card.style.setProperty("--my", `${py}px`);
+  if (fineHover) {
+    const x = px / r.width - 0.5, y = py / r.height - 0.5;
+    card.style.transform = `translateY(-6px) perspective(950px) rotateX(${(-y * 4.5).toFixed(2)}deg) rotateY(${(x * 5.5).toFixed(2)}deg)`;
+  }
 });
+if (fineHover) {
+  grid.addEventListener("pointerout", (e) => {
+    const card = e.target.closest(".sys-card");
+    if (!card || (e.relatedTarget && card.contains(e.relatedTarget))) return;
+    card.style.transform = "";
+  });
+}
 
 /* ---------- filters ---------- */
 document.getElementById("filters").addEventListener("click", (e) => {
@@ -33,7 +46,10 @@ document.getElementById("filters").addEventListener("click", (e) => {
   btn.classList.add("active");
   const f = btn.dataset.filter;
   document.querySelectorAll(".sys-card").forEach((c) => {
-    c.classList.toggle("hide", f !== "all" && c.dataset.cat !== f);
+    const hide = f !== "all" && c.dataset.cat !== f;
+    c.classList.toggle("hide", hide);
+    c.classList.remove("pop");
+    if (!hide) { void c.offsetWidth; c.classList.add("pop"); }
   });
 });
 
@@ -55,7 +71,7 @@ function openModal(p) {
     <p class="m-label">Built with</p>
     <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
     <div class="m-foot">
-      <div class="m-price"><span>one-time · full source code included</span></div>
+      <div class="m-price"><span>✓ one-time purchase · full source code included</span></div>
       <div class="m-actions">
         ${p.preview ? `<button class="btn btn-ghost" type="button" data-launch-preview>Live preview</button>` : ""}
         ${p.demo ? `<a class="btn btn-ghost" href="${p.demo}" target="_blank" rel="noopener">Live demo</a>` : ""}
@@ -63,6 +79,9 @@ function openModal(p) {
           `Inquiry: ${p.name} — ThreeStack`
         )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${p.name}</a>
       </div>
+      <a class="m-demo" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
+        `Demo request: ${p.name} — ThreeStack`
+      )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Not sure yet? Book a guided demo →</a>
     </div>`;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -145,12 +164,51 @@ modalBody.addEventListener("click", (e) => {
   if (e.target.closest("[data-launch-preview]") && activeProject) openPreview(activeProject);
 });
 
+/* ---------- card action menus ---------- */
+function closeCardMenus() {
+  document.querySelectorAll(".sys-menu.open").forEach((m) => {
+    m.classList.remove("open");
+    m.closest(".sys-cta-wrap")
+      ?.querySelector("[data-card-menu]")
+      ?.setAttribute("aria-expanded", "false");
+  });
+}
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".sys-cta-wrap")) closeCardMenus();
+});
+
 grid.addEventListener("click", (e) => {
   const card = e.target.closest(".sys-card");
   if (!card) return;
   const p = PROJECTS.find((x) => x.id === card.dataset.id);
   if (!p) return;
-  if (e.target.closest(".sys-view") && p.preview) { openPreview(p); return; }
+
+  const menuBtn = e.target.closest("[data-card-menu]");
+  if (menuBtn) {
+    const menu = card.querySelector(".sys-menu");
+    const willOpen = !menu.classList.contains("open");
+    closeCardMenus();
+    if (willOpen) {
+      menu.classList.add("open");
+      menuBtn.setAttribute("aria-expanded", "true");
+    }
+    return;
+  }
+
+  if (e.target.closest("[data-menu-preview]")) {
+    closeCardMenus();
+    if (p.preview) openPreview(p); else openModal(p);
+    return;
+  }
+  if (e.target.closest("[data-menu-details]")) {
+    closeCardMenus();
+    openModal(p);
+    return;
+  }
+  if (e.target.closest(".sys-menu")) {
+    if (e.target.closest("a")) closeCardMenus(); // let mailto links navigate
+    return;
+  }
   openModal(p);
 });
 modal.addEventListener("click", (e) => {
@@ -158,6 +216,7 @@ modal.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
+  closeCardMenus();
   if (previewInfoPanel.classList.contains("open")) setInfoOpen(false);
   else if (previewModal.classList.contains("open")) closePreview();
   else closeModal();
@@ -267,15 +326,21 @@ const navLinks = document.getElementById("navLinks");
 const navToggle = document.getElementById("navToggle");
 
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 30), { passive: true });
-navToggle.addEventListener("click", () => {
-  navToggle.classList.toggle("open");
-  navLinks.classList.toggle("open");
-});
+
+const setMenu = (open) => {
+  navToggle.classList.toggle("open", open);
+  navLinks.classList.toggle("open", open);
+  navToggle.setAttribute("aria-expanded", String(open));
+};
+navToggle.addEventListener("click", () => setMenu(!navLinks.classList.contains("open")));
 navLinks.addEventListener("click", (e) => {
-  if (e.target.tagName === "A") {
-    navToggle.classList.remove("open");
-    navLinks.classList.remove("open");
-  }
+  if (e.target.tagName === "A") setMenu(false);
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") setMenu(false);
+});
+addEventListener("resize", () => {
+  if (innerWidth > 900) setMenu(false);
 });
 
 /* ---------- scroll reveal ---------- */
@@ -338,3 +403,68 @@ if (heroStats) {
   );
   statIO.observe(heroStats);
 }
+
+/* ---------- scroll progress bar ---------- */
+const scrollBar = document.getElementById("scrollBar");
+if (scrollBar) {
+  const updateProgress = () => {
+    const el = document.documentElement;
+    const max = el.scrollHeight - el.clientHeight;
+    scrollBar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+}
+
+/* ---------- nav scrollspy ---------- */
+const spyLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+const spyTargets = spyLinks
+  .map((a) => document.getElementById(a.getAttribute("href").slice(1)))
+  .filter(Boolean);
+if (spyTargets.length) {
+  const spy = new IntersectionObserver(
+    (entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      spyLinks.forEach((a) =>
+        a.classList.toggle("active", a.getAttribute("href") === `#${en.target.id}`)
+      );
+    }),
+    { rootMargin: "-38% 0px -55% 0px" }
+  );
+  spyTargets.forEach((t) => spy.observe(t));
+}
+
+/* ---------- back to top ---------- */
+const toTop = document.getElementById("toTop");
+if (toTop) {
+  addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 700), { passive: true });
+  toTop.addEventListener("click", () =>
+    lenis ? lenis.scrollTo(0) : scrollTo({ top: 0, behavior: "smooth" })
+  );
+}
+
+/* ---------- ambient cursor glow ---------- */
+const cursorGlow = document.getElementById("cursorGlow");
+if (cursorGlow && fineHover) {
+  let gx = innerWidth / 2, gy = -300, cx = gx, cy = gy;
+  addEventListener("pointermove", (e) => { gx = e.clientX; gy = e.clientY; }, { passive: true });
+  (function glowLoop() {
+    cx += (gx - cx) * 0.07;
+    cy += (gy - cy) * 0.07;
+    cursorGlow.style.transform = `translate(${cx - 280}px, ${cy - 280}px)`;
+    requestAnimationFrame(glowLoop);
+  })();
+} else if (cursorGlow) {
+  cursorGlow.remove();
+}
+
+/* ---------- staggered reveal delays ---------- */
+document
+  .querySelectorAll(".pillars, .steps, .team-grid, .systems-grid, .faq-list")
+  .forEach((groupEl) => {
+    [...groupEl.children].forEach((child, i) => {
+      if (child.classList && child.classList.contains("reveal")) {
+        child.style.setProperty("--d", `${Math.min(i * 0.07, 0.42)}s`);
+      }
+    });
+  });

@@ -3,7 +3,7 @@ const container = document.getElementById('heroScene');
 if (container) init();
 
 async function init() {
-  const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+  const THREE = await import('three');
   const data = await (await fetch('assets/models/ThreeStack-Digital-Core.json')).json();
   const loader = new THREE.ObjectLoader();
   const scene = await loader.parseAsync(data.scene);
@@ -11,10 +11,32 @@ async function init() {
 
   scene.background = null; // transparent — page background shows through
 
+  // Soften the studio lights and matte the plate bodies so no specular
+  // hotspot reads as a lamp; the hemisphere fill (diffuse only) keeps them lit.
+  const keyLight = scene.getObjectByName('Key_Cool');
+  if (keyLight) keyLight.intensity = 0.5;
+  const rimLight = scene.getObjectByName('Rim_Magenta');
+  if (rimLight) rimLight.intensity = 15;
+  const fillLight = scene.getObjectByName('Fill_Violet');
+  if (fillLight) fillLight.intensity = 8;
+  const ambientFill = scene.getObjectByName('Ambient_Fill');
+  if (ambientFill) ambientFill.intensity = 2.4;
+  scene.traverse(o => {
+    const m = o.material;
+    if (o.isMesh && m && /Anodized|Ceramic/.test(m.name)) {
+      m.roughness = 0.6;
+      m.metalness = 0.3;
+    }
+  });
+
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  const pixelRatio = Math.min(devicePixelRatio, 2);
+  renderer.setPixelRatio(pixelRatio);
+  renderer.toneMapping = THREE.NoToneMapping;
+  renderer.setClearColor(0x000000, 0); // transparent — page background shows through
   container.appendChild(renderer.domElement);
+
+  const renderFrame = () => renderer.render(scene, camera);
 
   // Parallax pivot around the whole model
   const core = scene.getObjectByName('ThreeStack_Digital_Core');
@@ -79,7 +101,7 @@ async function init() {
   const clock = new THREE.Clock();
 
   if (reduced) {
-    renderer.render(scene, camera);
+    renderFrame();
     container.classList.add('ready');
     return;
   }
@@ -102,10 +124,13 @@ async function init() {
       stack.rotation.y += 0.18 * dt;
       stack.position.y = Math.sin(t * 0.8) * 0.06;
     }
-    pivot.rotation.y += (tx + (1 - k) * -0.9 - pivot.rotation.y) * 0.06;
+    // Slow idle sway + bob so the core drifts gently even without pointer input
+    const sway = Math.sin(t * 0.22) * 0.07;
+    pivot.position.y = Math.sin(t * 0.9) * 0.05;
+    pivot.rotation.y += (tx + sway + (1 - k) * -0.9 - pivot.rotation.y) * 0.06;
     pivot.rotation.x += (ty - pivot.rotation.x) * 0.06;
 
-    renderer.render(scene, camera);
+    renderFrame();
     container.classList.add('ready');
   });
 }

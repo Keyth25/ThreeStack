@@ -4,9 +4,15 @@
    Edit this file to add, remove, or update the systems shown
    on the site. Each entry renders as a card + detail modal.
 
-   category: "commerce" | "management" | "business"
-   accent:   "cyan" | "violet" | "pink"
-   icon:     key from inc/icons.php
+   category:   "web"
+   accent:     "cyan" | "violet" | "pink"      (modal icon tint + spotlight)
+   icon:       key from inc/icons.php          (card tile icon)
+   tone:       "violet" | "blue" | "teal" | "cyan" | "pink"  (icon tile + card glow)
+   cta_tone:   same set as tone                 (CTA button gradient)
+   badge:      ribbon text over the card image (leave empty to hide)
+   badge_tone: "violet" | "gold" | "green" | "cyan" | "blue" | "pink"
+   badge_icon: "star" | "sparkle"   badge_side: "left" | "right"
+   pills:      [[icon key, label], ...] feature pills row
    ============================================================ */
 
 return [
@@ -15,6 +21,7 @@ return [
         'name' => 'Little Library',
         'category' => 'web',
         'tagline' => 'Interactive storybook microsite',
+        'subtitle' => 'Interactive • Educational • For Kids',
         'description' => 'A scroll-driven web experience that turns a children\'s book into a short film — visitors scroll to play the story, then browse the shelf underneath.',
         'features' => [
             'Scroll-controlled video storytelling',
@@ -28,12 +35,20 @@ return [
         'accent' => 'pink',
         'thumb' => 'previews/littlelibrary/cover.jpg',
         'preview' => 'previews/littlelibrary/',
+        'badge' => 'Most Popular',
+        'badge_tone' => 'violet',
+        'badge_icon' => 'star',
+        'pills' => [['book', 'Books'], ['smile', 'Kids'], ['qr', 'QR Access'], ['chart', 'Reports']],
+        'cta' => 'Subscribe Now',
+        'tone' => 'violet',
+        'cta_tone' => 'violet',
     ],
     [
         'id' => 'restaurantbooking',
         'name' => 'Restaurant Booking',
         'category' => 'web',
         'tagline' => 'Fine dining site with live reservations',
+        'subtitle' => 'Dine • Reserve • Enjoy',
         'description' => 'An elegant black-and-gold restaurant microsite — guests browse the menu and story, then book a table through a PHP-backed reservation form with validation and a confirmation page.',
         'features' => [
             'Reservation form posting to a PHP handler',
@@ -43,16 +58,24 @@ return [
             'Single page — deploys anywhere PHP runs',
         ],
         'stack' => ['React', 'Vite', 'PHP', 'CSS3'],
-        'icon' => 'calendar',
+        'icon' => 'utensils',
         'accent' => 'violet',
         'thumb' => 'previews/restaurantbooking/cover.png',
         'preview' => 'previews/restaurantbooking/',
+        'badge' => 'Best Seller',
+        'badge_tone' => 'gold',
+        'badge_icon' => 'star',
+        'pills' => [['calendar', 'Reservations'], ['bookopen', 'Menu'], ['table', 'Tables'], ['chart', 'Analytics']],
+        'cta' => 'Get Started',
+        'tone' => 'blue',
+        'cta_tone' => 'teal',
     ],
     [
         'id' => 'luminadental',
         'name' => 'Lumina Dental',
         'category' => 'web',
         'tagline' => 'Clinic website with appointment booking',
+        'subtitle' => 'Healthy Smiles • Brighter Tomorrow',
         'description' => 'A multi-page dental studio site with a guided appointment flow — patients pick a service, choose a dentist, then grab an open slot. The full system ships with a Cloudflare Workers + D1 backend, staff workspace, and admin panels. The preview runs on built-in demo data.',
         'features' => [
             'Guided booking flow: service → dentist → date → time slot',
@@ -62,16 +85,25 @@ return [
             'Cloudflare Workers + D1 backend (demo data in preview)',
         ],
         'stack' => ['React', 'Vite', 'Cloudflare Workers', 'D1'],
-        'icon' => 'medical',
+        'icon' => 'tooth',
         'accent' => 'cyan',
         'thumb' => 'previews/luminadental/cover.png',
         'preview' => 'previews/luminadental/',
+        'badge' => 'New',
+        'badge_tone' => 'green',
+        'badge_icon' => 'sparkle',
+        'badge_side' => 'right',
+        'pills' => [['calendar-check', 'Appointments'], ['users', 'Patients'], ['file', 'Records'], ['chart', 'Reports']],
+        'cta' => 'Try It Now',
+        'tone' => 'teal',
+        'cta_tone' => 'teal',
     ],
     [
         'id' => 'matchastudio',
         'name' => 'Matcha Studio',
         'category' => 'web',
         'tagline' => 'Matcha café storefront with ordering & accounts',
+        'subtitle' => 'Order • Sip • Enjoy',
         'description' => 'A multi-page specialty matcha café site — guests browse the menu, fill a cart, and check out through a demo payment flow. Registered customers track their orders, an admin dashboard manages products, orders, and bookings, and a store locator and event booking form round out the storefront. Powered by a Supabase backend.',
         'features' => [
             'Multi-page storefront: menu, store locator, event booking',
@@ -85,12 +117,20 @@ return [
         'accent' => 'cyan',
         'thumb' => 'previews/matchastudio/cover.jpg',
         'preview' => 'previews/matchastudio/',
+        'badge' => 'Featured',
+        'badge_tone' => 'cyan',
+        'badge_icon' => 'star',
+        'pills' => [['store', 'Storefront'], ['cart', 'Cart'], ['users', 'Accounts'], ['chart', 'Admin']],
+        'cta' => 'Get Started',
+        'tone' => 'cyan',
+        'cta_tone' => 'cyan',
     ],
     [
         'id' => 'brewandco',
         'name' => 'Brew & Co.',
         'category' => 'web',
         'tagline' => 'Coffee shop site with cart & demo checkout',
+        'subtitle' => 'Browse • Order • Sip',
         'description' => 'A cozy neighborhood café storefront — guests browse a filterable menu of coffees and pastries, build an order in a slide-out cart, and check out through a demo form with an order summary. A single config object rebrands the whole site.',
         'features' => [
             'Filterable menu grid rendered from a product catalog',
@@ -104,12 +144,20 @@ return [
         'accent' => 'pink',
         'thumb' => 'previews/brewandco/cover.png',
         'preview' => 'previews/brewandco/',
+        'badge' => 'Popular',
+        'badge_tone' => 'pink',
+        'badge_icon' => 'star',
+        'pills' => [['bookopen', 'Menu'], ['cart', 'Cart'], ['card', 'Checkout'], ['palette', 'Branding']],
+        'cta' => 'Try It Now',
+        'tone' => 'pink',
+        'cta_tone' => 'pink',
     ],
     [
         'id' => 'watch',
         'name' => 'Timeless Precision',
         'category' => 'web',
         'tagline' => 'Luxury watch storefront with cart & filtering',
+        'subtitle' => 'Browse • Collect • Own',
         'description' => 'An elegant timepiece boutique — visitors browse a filterable collection of watches, quick-view each piece in a modal, and build a shopping bag that persists between visits. Gold-accented serif styling with a testimonial carousel and demo checkout.',
         'features' => [
             'Filterable collection: Men\'s, Women\'s, Classic, Sport, Limited Edition',
@@ -123,12 +171,20 @@ return [
         'accent' => 'violet',
         'thumb' => 'previews/watch/cover.jpg',
         'preview' => 'previews/watch/',
+        'badge' => 'Premium',
+        'badge_tone' => 'blue',
+        'badge_icon' => 'star',
+        'pills' => [['grid', 'Collection'], ['search', 'Search'], ['eye', 'Quick View'], ['bag', 'Cart']],
+        'cta' => 'Get Started',
+        'tone' => 'violet',
+        'cta_tone' => 'violet',
     ],
     [
         'id' => 'clothingshop',
         'name' => 'Clothing Shop',
         'category' => 'web',
         'tagline' => 'Fashion storefront with a live catalog API',
+        'subtitle' => 'Shop • Discover • Wear',
         'description' => 'A modern fashion storefront — visitors browse collections, filter and search a live catalog of pieces, and quick-add to their bag. The Flutter web front end is backed by a PHP REST API that auto-provisions MySQL or falls back to bundled JSON data.',
         'features' => [
             'Product catalog, categories & search served by a PHP REST API',
@@ -142,5 +198,13 @@ return [
         'accent' => 'cyan',
         'thumb' => 'previews/clothingshop/cover.png',
         'preview' => 'previews/clothingshop/',
+        'badge' => 'New',
+        'badge_tone' => 'green',
+        'badge_icon' => 'sparkle',
+        'badge_side' => 'right',
+        'pills' => [['grid', 'Catalog'], ['search', 'Search'], ['api', 'Live API'], ['bag', 'Shop Bag']],
+        'cta' => 'Try It Now',
+        'tone' => 'blue',
+        'cta_tone' => 'blue',
     ],
 ];
