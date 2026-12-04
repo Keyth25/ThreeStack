@@ -1,0 +1,206 @@
+{
+  "categories": [
+    {
+      "slug": "women",
+      "name": "Women",
+      "tagline": "Effortless silhouettes, everyday elegance",
+      "image": "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      "slug": "men",
+      "name": "Men",
+      "tagline": "Sharp staples built for movement",
+      "image": "https://images.unsplash.com/photo-1617137968427-85924c800a22?q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+      "slug": "accessories",
+      "name": "Accessories",
+      "tagline": "Finishing touches that carry the look",
+      "image": "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?q=80&w=1200&auto=format&fit=crop"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "slug": "essential-boxy-tee",
+      "name": "Essential Boxy Tee",
+      "category": "men",
+      "price": 899,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=900&auto=format&fit=crop",
+      "badge": "new",
+      "rating": 4.8,
+      "colors": ["#F5F0E8", "#1B1B1F", "#9A7B4F"],
+      "description": "Heavyweight 240gsm cotton tee with a relaxed boxy cut. Pre-shrunk, garment-dyed, made to outlast trends."
+    },
+    {
+      "id": 2,
+      "slug": "linen-wrap-dress",
+      "name": "Linen Wrap Dress",
+      "category": "women",
+      "price": 2499,
+      "compare_price": 3199,
+      "image": "https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=900&auto=format&fit=crop",
+      "badge": "sale",
+      "rating": 4.9,
+      "colors": ["#E8D9C5", "#5C6B57", "#1B1B1F"],
+      "description": "Breathable European flax linen in a flattering wrap silhouette. From brunch to boardwalk."
+    },
+    {
+      "id": 3,
+      "slug": "structured-wool-coat",
+      "name": "Structured Wool Coat",
+      "category": "women",
+      "price": 4999,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?q=80&w=900&auto=format&fit=crop",
+      "badge": "new",
+      "rating": 4.9,
+      "colors": ["#C9BBA8", "#1B1B1F"],
+      "description": "Double-faced wool blend with clean lapels and a sculpted shoulder. The last coat you'll need."
+    },
+    {
+      "id": 4,
+      "slug": "selvedge-slim-jeans",
+      "name": "Selvedge Slim Jeans",
+      "category": "men",
+      "price": 2799,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1542272604-787c3835535d?q=80&w=900&auto=format&fit=crop",
+      "badge": null,
+      "rating": 4.7,
+      "colors": ["#3B4A63", "#1B1B1F", "#7A8699"],
+      "description": "14oz Japanese selvedge denim, slim through the leg with room where it counts. Fades beautifully."
+    },
+    {
+      "id": 5,
+      "slug": "oversized-knit-sweater",
+      "name": "Oversized Knit Sweater",
+      "category": "women",
+      "price": 1899,
+      "compare_price": 2399,
+      "image": "https://images.unsplash.com/photo-1571945153237-4929e783af4a?q=80&w=900&auto=format&fit=crop",
+      "badge": "sale",
+      "rating": 4.6,
+      "colors": ["#D8C4A5", "#8C6A4F", "#1B1B1F"],
+      "description": "Cloud-soft brushed knit in a generous drape. Your cold-weather comfort piece."
+    },
+    {
+      "id": 6,
+      "slug": "cropped-utility-jacket",
+      "name": "Cropped Utility Jacket",
+      "category": "men",
+      "price": 3299,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=900&auto=format&fit=crop",
+      "badge": "new",
+      "rating": 4.8,
+      "colors": ["#5C6B57", "#1B1B1F", "#C9BBA8"],
+      "description": "Water-repellent cotton canvas with four patch pockets and a cropped boxy fit."
+    },
+    {
+      "id": 7,
+      "slug": "silk-slip-skirt",
+      "name": "Silk Slip Skirt",
+      "category": "women",
+      "price": 2199,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?q=80&w=900&auto=format&fit=crop",
+      "badge": null,
+      "rating": 4.7,
+      "colors": ["#E8D9C5", "#9A7B4F", "#1B1B1F"],
+      "description": "Bias-cut mulberry silk that moves like water. Midi length, endless pairing options."
+    },
+    {
+      "id": 8,
+      "slug": "signature-leather-tote",
+      "name": "Signature Leather Tote",
+      "category": "accessories",
+      "price": 3899,
+      "compare_price": 4599,
+      "image": "https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=900&auto=format&fit=crop",
+      "badge": "sale",
+      "rating": 4.9,
+      "colors": ["#8C6A4F", "#1B1B1F"],
+      "description": "Full-grain vegetable-tanned leather, hand-stitched handles, fits a 14-inch laptop."
+    },
+    {
+      "id": 9,
+      "slug": "court-classic-sneakers",
+      "name": "Court Classic Sneakers",
+      "category": "accessories",
+      "price": 2899,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=900&auto=format&fit=crop",
+      "badge": "new",
+      "rating": 4.8,
+      "colors": ["#F5F0E8", "#B54747"],
+      "description": "Minimal cupsole sneaker in Italian leather. Goes with literally everything you own."
+    },
+    {
+      "id": 10,
+      "slug": "ribbed-tank-top",
+      "name": "Ribbed Tank Top",
+      "category": "women",
+      "price": 749,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?q=80&w=900&auto=format&fit=crop",
+      "badge": null,
+      "rating": 4.5,
+      "colors": ["#F5F0E8", "#1B1B1F", "#B54747"],
+      "description": "Second-skin ribbed cotton with a square neckline. The layering essential."
+    },
+    {
+      "id": 11,
+      "slug": "pleated-wide-trousers",
+      "name": "Pleated Wide Trousers",
+      "category": "men",
+      "price": 2299,
+      "compare_price": 2799,
+      "image": "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?q=80&w=900&auto=format&fit=crop",
+      "badge": "sale",
+      "rating": 4.6,
+      "colors": ["#1B1B1F", "#C9BBA8", "#5C6B57"],
+      "description": "High-rise wide leg with double pleats. Tailored enough for the office, easy enough for Sunday."
+    },
+    {
+      "id": 12,
+      "slug": "canvas-field-backpack",
+      "name": "Canvas Field Backpack",
+      "category": "accessories",
+      "price": 2499,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?q=80&w=900&auto=format&fit=crop",
+      "badge": null,
+      "rating": 4.7,
+      "colors": ["#5C6B57", "#8C6A4F", "#1B1B1F"],
+      "description": "Waxed canvas and leather trim, 20L capacity, padded laptop sleeve. Built for daily commutes."
+    },
+    {
+      "id": 13,
+      "slug": "cashmere-crew",
+      "name": "Cashmere Crew",
+      "category": "women",
+      "price": 3599,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=900&auto=format&fit=crop",
+      "badge": "new",
+      "rating": 5.0,
+      "colors": ["#D8C4A5", "#7A8699", "#B54747"],
+      "description": "Grade-A Mongolian cashmere in a classic crewneck. Featherlight warmth, zero itch."
+    },
+    {
+      "id": 14,
+      "slug": "chronograph-watch",
+      "name": "Heritage Chronograph",
+      "category": "accessories",
+      "price": 5999,
+      "compare_price": null,
+      "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?q=80&w=900&auto=format&fit=crop",
+      "badge": "new",
+      "rating": 4.9,
+      "colors": ["#1B1B1F", "#9A7B4F"],
+      "description": "Sapphire crystal, Japanese quartz movement, Italian leather strap. Quietly precise."
+    }
+  ]
+}

@@ -124,4 +124,23 @@ return [
         'thumb' => 'previews/watch/cover.jpg',
         'preview' => 'previews/watch/',
     ],
+    [
+        'id' => 'clothingshop',
+        'name' => 'Clothing Shop',
+        'category' => 'web',
+        'tagline' => 'Fashion storefront with a live catalog API',
+        'description' => 'A modern fashion storefront — visitors browse collections, filter and search a live catalog of pieces, and quick-add to their bag. The Flutter web front end is backed by a PHP REST API that auto-provisions MySQL or falls back to bundled JSON data.',
+        'features' => [
+            'Product catalog, categories & search served by a PHP REST API',
+            'New arrivals & sale tabs with quick-add to bag',
+            'Editorial lookbook, perks & testimonials sections',
+            'Newsletter signup + contact form endpoints',
+            'MySQL auto-setup — JSON fallback keeps the demo working anywhere',
+        ],
+        'stack' => ['Flutter', 'PHP', 'MySQL', 'REST API'],
+        'icon' => 'store',
+        'accent' => 'cyan',
+        'thumb' => 'previews/clothingshop/cover.png',
+        'preview' => 'previews/clothingshop/',
+    ],
 ];
