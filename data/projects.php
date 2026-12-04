@@ -13,6 +13,9 @@
    badge_tone: "violet" | "gold" | "green" | "cyan" | "blue" | "pink"
    badge_icon: "star" | "sparkle"   badge_side: "left" | "right"
    pills:      [[icon key, label], ...] feature pills row
+   gallery:    [image paths, ...] screenshots in the detail dialog carousel
+   slogan:     one-liner next to "Live Preview Available" in the dialog
+   highlights: [[icon key, label], ...] icon feature rows in the dialog
    ============================================================ */
 
 return [
@@ -38,7 +41,11 @@ return [
         'badge' => 'Most Popular',
         'badge_tone' => 'violet',
         'badge_icon' => 'star',
-        'pills' => [['book', 'Books'], ['smile', 'Kids'], ['qr', 'QR Access'], ['chart', 'Reports']],
+        'pills' => [['book', 'Books'], ['smile', 'Kids'], ['qr', 'QR Access'], ['chart', 'Reports']],
+        'gallery' => ['previews/littlelibrary/cover.jpg', 'previews/littlelibrary/fall.jpg', 'previews/littlelibrary/stack.jpg'],
+        'slogan' => 'Bring stories to life, one scroll at a time.',
+        'highlights' => [['bookopen', 'Interactive Storytelling'], ['play', 'Engaging Animations'], ['grid', 'Digital Library']],
+
         'cta' => 'Subscribe Now',
         'tone' => 'violet',
         'cta_tone' => 'violet',
@@ -65,7 +72,11 @@ return [
         'badge' => 'Best Seller',
         'badge_tone' => 'gold',
         'badge_icon' => 'star',
-        'pills' => [['calendar', 'Reservations'], ['bookopen', 'Menu'], ['table', 'Tables'], ['chart', 'Analytics']],
+        'pills' => [['calendar', 'Reservations'], ['bookopen', 'Menu'], ['table', 'Tables'], ['chart', 'Analytics']],
+        'gallery' => ['previews/restaurantbooking/cover.png', 'previews/restaurantbooking/assets/interior-BxM4uex1.jpg', 'previews/restaurantbooking/assets/hero-bg-Bg5yQoLZ.jpg'],
+        'slogan' => 'Reserve a table, savor the moment.',
+        'highlights' => [['calendar', 'Live Reservations'], ['bookopen', 'Menu & Story'], ['sparkle', 'Fine Dining Design']],
+
         'cta' => 'Get Started',
         'tone' => 'blue',
         'cta_tone' => 'teal',
@@ -93,7 +104,11 @@ return [
         'badge_tone' => 'green',
         'badge_icon' => 'sparkle',
         'badge_side' => 'right',
-        'pills' => [['calendar-check', 'Appointments'], ['users', 'Patients'], ['file', 'Records'], ['chart', 'Reports']],
+        'pills' => [['calendar-check', 'Appointments'], ['users', 'Patients'], ['file', 'Records'], ['chart', 'Reports']],
+        'gallery' => ['previews/luminadental/cover.png', 'previews/luminadental/images/dentist.jpg', 'previews/luminadental/images/operatory.jpg'],
+        'slogan' => 'Brighter smiles start with a click.',
+        'highlights' => [['calendar-check', 'Guided Booking Flow'], ['users', 'Dentist Selection'], ['grid', 'Admin Dashboard']],
+
         'cta' => 'Try It Now',
         'tone' => 'teal',
         'cta_tone' => 'teal',
@@ -120,7 +135,11 @@ return [
         'badge' => 'Featured',
         'badge_tone' => 'cyan',
         'badge_icon' => 'star',
-        'pills' => [['store', 'Storefront'], ['cart', 'Cart'], ['users', 'Accounts'], ['chart', 'Admin']],
+        'pills' => [['store', 'Storefront'], ['cart', 'Cart'], ['users', 'Accounts'], ['chart', 'Admin']],
+        'gallery' => ['previews/matchastudio/cover.jpg', 'previews/matchastudio/studio-assets/menu-1.jpg', 'previews/matchastudio/studio-assets/iced-matcha.jpg'],
+        'slogan' => 'Your café, always open online.',
+        'highlights' => [['cart', 'Ordering & Checkout'], ['users', 'Customer Accounts'], ['grid', 'Admin Dashboard']],
+
         'cta' => 'Get Started',
         'tone' => 'cyan',
         'cta_tone' => 'cyan',
@@ -147,7 +166,11 @@ return [
         'badge' => 'Popular',
         'badge_tone' => 'pink',
         'badge_icon' => 'star',
-        'pills' => [['bookopen', 'Menu'], ['cart', 'Cart'], ['card', 'Checkout'], ['palette', 'Branding']],
+        'pills' => [['bookopen', 'Menu'], ['cart', 'Cart'], ['card', 'Checkout'], ['palette', 'Branding']],
+        'gallery' => ['previews/brewandco/cover.png', 'previews/brewandco/Images/americano.jpg', 'previews/brewandco/Images/Latte.jpg'],
+        'slogan' => 'Fresh brews, one tap away.',
+        'highlights' => [['bookopen', 'Filterable Menu'], ['cart', 'Slide-out Cart'], ['palette', 'Easy Rebranding']],
+
         'cta' => 'Try It Now',
         'tone' => 'pink',
         'cta_tone' => 'pink',
@@ -174,7 +197,11 @@ return [
         'badge' => 'Premium',
         'badge_tone' => 'blue',
         'badge_icon' => 'star',
-        'pills' => [['grid', 'Collection'], ['search', 'Search'], ['eye', 'Quick View'], ['bag', 'Cart']],
+        'pills' => [['grid', 'Collection'], ['search', 'Search'], ['eye', 'Quick View'], ['bag', 'Cart']],
+        'gallery' => ['previews/watch/cover.jpg'],
+        'slogan' => 'Timeless pieces, beautifully presented.',
+        'highlights' => [['grid', 'Curated Collection'], ['eye', 'Quick-View Modals'], ['bag', 'Persistent Cart']],
+
         'cta' => 'Get Started',
         'tone' => 'violet',
         'cta_tone' => 'violet',
@@ -202,7 +229,11 @@ return [
         'badge_tone' => 'green',
         'badge_icon' => 'sparkle',
         'badge_side' => 'right',
-        'pills' => [['grid', 'Catalog'], ['search', 'Search'], ['api', 'Live API'], ['bag', 'Shop Bag']],
+        'pills' => [['grid', 'Catalog'], ['search', 'Search'], ['api', 'Live API'], ['bag', 'Shop Bag']],
+        'gallery' => ['previews/clothingshop/cover.png'],
+        'slogan' => 'Fashion finds, straight to the bag.',
+        'highlights' => [['api', 'Live Catalog API'], ['search', 'Search & Filters'], ['bag', 'Quick-Add Bag']],
+
         'cta' => 'Try It Now',
         'tone' => 'blue',
         'cta_tone' => 'blue',

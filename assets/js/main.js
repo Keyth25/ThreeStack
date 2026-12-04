@@ -57,31 +57,103 @@ document.getElementById("filters").addEventListener("click", (e) => {
 const modal = document.getElementById("projectModal");
 const modalBody = document.getElementById("modalBody");
 let activeProject = null;
+let galImages = [];
+let galIndex = 0;
+
+const CAT_NAMES = { web: "Web Experience" };
+const SVG = {
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
+  arrowL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>',
+  arrowR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+  chevL: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>',
+  chevR: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>',
+  photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>',
+  zoom: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>',
+  code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg>',
+  rocket: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>',
+  list: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
+  sparkle: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2 6.3 6.3 2-6.3 2-2 6.3-2-6.3-6.3-2 6.3-2z"/></svg>',
+};
+
+function galShow(i) {
+  if (!galImages.length) return;
+  galIndex = (i + galImages.length) % galImages.length;
+  const img = document.getElementById("mdGalleryImg");
+  if (img) {
+    img.style.opacity = "0";
+    const next = new Image();
+    next.onload = () => { img.src = galImages[galIndex]; img.style.opacity = "1"; };
+    next.src = galImages[galIndex];
+    // If cached, onload may fire before assignment — src swap fallback:
+    if (next.complete) { img.src = galImages[galIndex]; img.style.opacity = "1"; }
+  }
+  const count = document.getElementById("mdGalleryCount");
+  if (count) count.textContent = `${galIndex + 1} / ${galImages.length}`;
+  document.querySelectorAll("#mdDots [data-dot]").forEach((d, di) => {
+    d.classList.toggle("on", di === galIndex);
+  });
+}
 
 function openModal(p) {
   activeProject = p;
+  galImages = (p.gallery && p.gallery.length ? p.gallery : p.thumb ? [p.thumb] : []);
+  galIndex = 0;
+  const highlights = (p.highlights && p.highlights.length ? p.highlights : p.pills || []).slice(0, 3);
+  const multi = galImages.length > 1;
   modalBody.innerHTML = `
-    <div class="m-head">
-      <div class="sys-icon ${p.accent}">${ICONS[p.icon] || ICONS.box}</div>
-      <div><h3>${p.name}</h3><p class="sys-tagline" style="margin:0">${p.tagline}</p></div>
-    </div>
-    <p class="m-desc">${p.description}</p>
-    <p class="m-label">What's inside</p>
-    <ul class="m-features">${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
-    <p class="m-label">Built with</p>
-    <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
-    <div class="m-foot">
-      <div class="m-price"><span>✓ one-time purchase · full source code included</span></div>
-      <div class="m-actions">
-        ${p.preview ? `<button class="btn btn-ghost" type="button" data-launch-preview>Live preview</button>` : ""}
-        ${p.demo ? `<a class="btn btn-ghost" href="${p.demo}" target="_blank" rel="noopener">Live demo</a>` : ""}
-        <a class="btn btn-primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
-          `Inquiry: ${p.name} — ThreeStack`
-        )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${p.name}</a>
+    <div class="md-top">
+      <div class="md-brand">
+        <span class="md-logo">${ICONS[p.icon] || ICONS.box}</span>
+        <h3>${p.name}</h3>
       </div>
-      <a class="m-demo" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
-        `Demo request: ${p.name} — ThreeStack`
-      )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Not sure yet? Book a guided demo →</a>
+      <span class="md-vline" aria-hidden="true"></span>
+      <span class="md-cat">${SVG.globe} ${CAT_NAMES[p.category] || p.category}</span>
+      <button class="modal-close" type="button" data-close aria-label="Close">×</button>
+    </div>
+    <div class="md-body">
+      <div class="md-left">
+        <figure class="md-gallery" id="mdGallery">
+          ${galImages.length ? `<img id="mdGalleryImg" src="${galImages[0]}" alt="${p.name} preview" />` : ""}
+          <button class="md-back" type="button" data-close>${SVG.arrowL} Back to Systems</button>
+          ${multi ? `
+          <button class="md-nav md-prev" type="button" data-gal="-1" aria-label="Previous image">${SVG.chevL}</button>
+          <button class="md-nav md-next" type="button" data-gal="1" aria-label="Next image">${SVG.chevR}</button>
+          <div class="md-dots" id="mdDots">${galImages.map((_, i) => `<button type="button" data-dot="${i}" class="${i === 0 ? "on" : ""}" aria-label="Show image ${i + 1}"></button>`).join("")}</div>` : ""}
+          <span class="md-count">${SVG.photo} <b id="mdGalleryCount">1 / ${galImages.length}</b></span>
+          <button class="md-zoom" type="button" data-zoom aria-label="View fullscreen">${SVG.zoom}</button>
+        </figure>
+        <div class="md-status">
+          <span class="md-live${p.preview ? "" : " off"}"><i></i>${p.preview ? "Live Preview Available" : "Preview on request"}</span>
+          ${p.slogan ? `<span class="md-sep" aria-hidden="true"></span><span class="md-slogan">${SVG.sparkle} ${p.slogan}</span>` : ""}
+        </div>
+      </div>
+      <aside class="md-info">
+        <span class="md-watermark" aria-hidden="true">${ICONS[p.icon] || ICONS.box}</span>
+        ${p.badge ? `<span class="md-badge b-${p.badge_tone || "violet"}">${ICONS[p.badge_icon] || ICONS.star} ${p.badge}</span>` : ""}
+        <h3 class="md-name">${p.name}</h3>
+        <p class="md-sub">${p.tagline}</p>
+        <p class="md-desc">${p.description}</p>
+        ${highlights.length ? `<ul class="md-highs">${highlights.map(([ic, label]) => `<li><span class="md-hi-icon">${ICONS[ic] || ICONS.box}</span>${label}</li>`).join("")}</ul>` : ""}
+        <p class="md-stack-label">${SVG.code} Technology Stack</p>
+        <div class="md-stack">${(p.stack || []).map((t) => `<span>${t}</span>`).join("")}</div>
+        <button class="md-cta" type="button" data-launch-preview${p.preview ? "" : " disabled"}><span class="md-cta-label">${SVG.rocket} Try Live Demo</span>${SVG.arrowR}</button>
+        <button class="md-details-btn" type="button" data-details aria-expanded="false">${SVG.list} <span>View Details</span></button>
+        <div class="md-details" id="mdDetails">
+          <div class="md-details-in">
+            <p class="m-label">What's inside</p>
+            <ul class="m-features">${(p.features || []).map((f) => `<li>${f}</li>`).join("")}</ul>
+            <div class="md-buy">
+              <span class="md-price">✓ one-time purchase · full source code included</span>
+              <a class="md-acquire" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
+                `Inquiry: ${p.name} — ThreeStack`
+              )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${p.name}</a>
+              <a class="md-demolink" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
+                `Demo request: ${p.name} — ThreeStack`
+              )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Not sure yet? Book a guided demo →</a>
+            </div>
+          </div>
+        </div>
+      </aside>
     </div>`;
   modal.classList.add("open");
   modal.setAttribute("aria-hidden", "false");
@@ -162,6 +234,22 @@ previewModal.addEventListener("click", (e) => {
 });
 modalBody.addEventListener("click", (e) => {
   if (e.target.closest("[data-launch-preview]") && activeProject) openPreview(activeProject);
+  const gal = e.target.closest("[data-gal]");
+  if (gal) galShow(galIndex + Number(gal.dataset.gal));
+  const dot = e.target.closest("[data-dot]");
+  if (dot) galShow(Number(dot.dataset.dot));
+  if (e.target.closest("[data-zoom]")) {
+    const fig = document.getElementById("mdGallery");
+    if (fig && fig.requestFullscreen) fig.requestFullscreen();
+  }
+  const det = e.target.closest("[data-details]");
+  if (det) {
+    const box = document.getElementById("mdDetails");
+    const open = !box.classList.contains("open");
+    box.classList.toggle("open", open);
+    det.setAttribute("aria-expanded", String(open));
+    det.querySelector("span").textContent = open ? "Hide Details" : "View Details";
+  }
 });
 
 /* ---------- card action menus ---------- */
@@ -215,6 +303,10 @@ modal.addEventListener("click", (e) => {
   if (e.target.closest("[data-close]")) closeModal();
 });
 document.addEventListener("keydown", (e) => {
+  if (modal.classList.contains("open") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    galShow(galIndex + (e.key === "ArrowRight" ? 1 : -1));
+    return;
+  }
   if (e.key !== "Escape") return;
   closeCardMenus();
   if (previewInfoPanel.classList.contains("open")) setInfoOpen(false);

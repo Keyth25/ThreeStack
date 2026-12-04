@@ -51,7 +51,6 @@
   <div class="modal" id="projectModal" aria-hidden="true">
     <div class="modal-backdrop" data-close></div>
     <div class="modal-card" role="dialog" aria-modal="true" data-lenis-prevent>
-      <button class="modal-close" data-close aria-label="Close">×</button>
       <div class="modal-body" id="modalBody"></div>
     </div>
   </div>
