@@ -1,4 +1,7 @@
 <?php
+require __DIR__ . '/inc/security.php';
+ts_security_headers();
+
 $projects = require __DIR__ . '/data/projects.php';
 $icons    = require __DIR__ . '/inc/icons.php';
 
@@ -397,7 +400,7 @@ $faqPage = [
     ], $faqs),
 ];
 ?>
-<script type="application/ld+json"><?= json_encode($systemList, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
-<script type="application/ld+json"><?= json_encode($faqPage, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+<script type="application/ld+json"><?= json_encode($systemList, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<script type="application/ld+json"><?= json_encode($faqPage, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 
 <?php require __DIR__ . '/partials/footer.php'; ?>

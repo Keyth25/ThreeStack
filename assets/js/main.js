@@ -75,6 +75,22 @@ const SVG = {
   sparkle: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2 6.3 6.3 2-6.3 2-2 6.3-2-6.3-6.3-2 6.3-2z"/></svg>',
 };
 
+/* ---------- output encoding ----------
+   Project fields are interpolated into innerHTML templates below.
+   Today PROJECTS comes from a static PHP file, but escape everything
+   anyway so this stays safe if the source ever becomes dynamic. */
+const ESC_MAP = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
+const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ESC_MAP[c]);
+
+// href/src values: allow http(s) and relative paths only — no javascript:/data:/protocol-relative.
+const safeUrl = (u) => {
+  const s = String(u ?? "").trim();
+  if (/^https?:\/\//i.test(s)) return s;
+  if (/^\/(?!\/)/.test(s)) return s;
+  if (/^[^/\\:][^:]*$/.test(s)) return s;
+  return "#";
+};
+
 function galShow(i) {
   if (!galImages.length) return;
   galIndex = (i + galImages.length) % galImages.length;
@@ -104,16 +120,16 @@ function openModal(p) {
     <div class="md-top">
       <div class="md-brand">
         <span class="md-logo">${ICONS[p.icon] || ICONS.box}</span>
-        <h3>${p.name}</h3>
+        <h3>${esc(p.name)}</h3>
       </div>
       <span class="md-vline" aria-hidden="true"></span>
-      <span class="md-cat">${SVG.globe} ${CAT_NAMES[p.category] || p.category}</span>
+      <span class="md-cat">${SVG.globe} ${esc(CAT_NAMES[p.category] || p.category)}</span>
       <button class="modal-close" type="button" data-close aria-label="Close">×</button>
     </div>
     <div class="md-body">
       <div class="md-left">
         <figure class="md-gallery" id="mdGallery">
-          ${galImages.length ? `<img id="mdGalleryImg" src="${galImages[0]}" alt="${p.name} preview" />` : ""}
+          ${galImages.length ? `<img id="mdGalleryImg" src="${esc(galImages[0])}" alt="${esc(p.name)} preview" />` : ""}
           <button class="md-back" type="button" data-close>${SVG.arrowL} Back to Systems</button>
           ${multi ? `
           <button class="md-nav md-prev" type="button" data-gal="-1" aria-label="Previous image">${SVG.chevL}</button>
@@ -124,29 +140,29 @@ function openModal(p) {
         </figure>
         <div class="md-status">
           <span class="md-live${p.preview ? "" : " off"}"><i></i>${p.preview ? "Live Preview Available" : "Preview on request"}</span>
-          ${p.slogan ? `<span class="md-sep" aria-hidden="true"></span><span class="md-slogan">${SVG.sparkle} ${p.slogan}</span>` : ""}
+          ${p.slogan ? `<span class="md-sep" aria-hidden="true"></span><span class="md-slogan">${SVG.sparkle} ${esc(p.slogan)}</span>` : ""}
         </div>
       </div>
       <aside class="md-info">
         <span class="md-watermark" aria-hidden="true">${ICONS[p.icon] || ICONS.box}</span>
-        ${p.badge ? `<span class="md-badge b-${p.badge_tone || "violet"}">${ICONS[p.badge_icon] || ICONS.star} ${p.badge}</span>` : ""}
-        <h3 class="md-name">${p.name}</h3>
-        <p class="md-sub">${p.tagline}</p>
-        <p class="md-desc">${p.description}</p>
-        ${highlights.length ? `<ul class="md-highs">${highlights.map(([ic, label]) => `<li><span class="md-hi-icon">${ICONS[ic] || ICONS.box}</span>${label}</li>`).join("")}</ul>` : ""}
+        ${p.badge ? `<span class="md-badge b-${esc(p.badge_tone) || "violet"}">${ICONS[p.badge_icon] || ICONS.star} ${esc(p.badge)}</span>` : ""}
+        <h3 class="md-name">${esc(p.name)}</h3>
+        <p class="md-sub">${esc(p.tagline)}</p>
+        <p class="md-desc">${esc(p.description)}</p>
+        ${highlights.length ? `<ul class="md-highs">${highlights.map(([ic, label]) => `<li><span class="md-hi-icon">${ICONS[ic] || ICONS.box}</span>${esc(label)}</li>`).join("")}</ul>` : ""}
         <p class="md-stack-label">${SVG.code} Technology Stack</p>
-        <div class="md-stack">${(p.stack || []).map((t) => `<span>${t}</span>`).join("")}</div>
+        <div class="md-stack">${(p.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
         <button class="md-cta" type="button" data-launch-preview${p.preview ? "" : " disabled"}><span class="md-cta-label">${SVG.rocket} Try Live Demo</span>${SVG.arrowR}</button>
         <button class="md-details-btn" type="button" data-details aria-expanded="false">${SVG.list} <span>View Details</span></button>
         <div class="md-details" id="mdDetails">
           <div class="md-details-in">
             <p class="m-label">What's inside</p>
-            <ul class="m-features">${(p.features || []).map((f) => `<li>${f}</li>`).join("")}</ul>
+            <ul class="m-features">${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
             <div class="md-buy">
               <span class="md-price">✓ one-time purchase · full source code included</span>
               <a class="md-acquire" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
                 `Inquiry: ${p.name} — ThreeStack`
-              )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${p.name}</a>
+              )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Acquire ${esc(p.name)}</a>
               <a class="md-demolink" href="https://mail.google.com/mail/?view=cm&fs=1&to=threestack344@gmail.com&su=${encodeURIComponent(
                 `Demo request: ${p.name} — ThreeStack`
               )}" target="_blank" rel="noopener" data-email="threestack344@gmail.com">Not sure yet? Book a guided demo →</a>
@@ -193,20 +209,20 @@ function openPreview(p) {
   previewFrame.title = `${p.name} preview`;
   previewInfoBody.innerHTML = `
     <div class="m-head">
-      <div class="sys-icon ${p.accent}">${ICONS[p.icon] || ICONS.box}</div>
-      <div><h3>${p.name}</h3><p class="sys-tagline" style="margin:0">${p.tagline}</p></div>
+      <div class="sys-icon ${esc(p.accent)}">${ICONS[p.icon] || ICONS.box}</div>
+      <div><h3>${esc(p.name)}</h3><p class="sys-tagline" style="margin:0">${esc(p.tagline)}</p></div>
     </div>
-    <p class="m-desc">${p.description}</p>
+    <p class="m-desc">${esc(p.description)}</p>
     <p class="m-label">What's inside</p>
-    <ul class="m-features">${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+    <ul class="m-features">${(p.features || []).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>
     <p class="m-label">Built with</p>
-    <div class="m-stack">${p.stack.map((t) => `<span>${t}</span>`).join("")}</div>
+    <div class="m-stack">${(p.stack || []).map((t) => `<span>${esc(t)}</span>`).join("")}</div>
     <div class="pv-info-foot">
       <div class="m-price"><span>one-time · full source code included</span></div>
-      <a class="pv-ext" href="${p.preview}" target="_blank" rel="noopener">Open in new tab ↗</a>
+      <a class="pv-ext" href="${safeUrl(p.preview)}" target="_blank" rel="noopener">Open in new tab ↗</a>
     </div>`;
   previewLoading.classList.add("show");
-  previewFrame.src = p.preview;
+  previewFrame.src = safeUrl(p.preview);
   previewModal.classList.add("open");
   previewModal.setAttribute("aria-hidden", "false");
   document.body.style.overflow = "hidden";

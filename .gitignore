@@ -17,3 +17,6 @@ desktop.ini
 
 # Local project copy (removed from repo)
 little-library/
+
+# Security scan artifacts (raw Semgrep output)
+semgrep-results*.json

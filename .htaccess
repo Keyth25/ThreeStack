@@ -1,0 +1,36 @@
+# ============================================================
+# ThreeStack — Apache hardening
+# Mirrored at server level by .docker/threestack-security.conf
+# for the Render image; this file covers XAMPP/local dev.
+# ============================================================
+
+# No directory listings anywhere.
+Options -Indexes
+
+# ---- Baseline security headers --------------------------------
+# PHP pages send these via inc/security.php; "set" replaces rather
+# than duplicates, and "setifempty" keeps the page-level CSP intact.
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    # Static files (previews) may only be framed by this same site.
+    Header setifempty Content-Security-Policy "frame-ancestors 'self'"
+    Header unset X-Powered-By
+</IfModule>
+
+# ---- Never serve server-side / tooling files ------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Dotfiles & dot-directories anywhere (.git, .github, .env, .dockerignore)
+    RewriteRule (^|/)\. - [F,L]
+
+    # Server-side include directories
+    RewriteRule ^(inc|partials|data|supabase)/ - [F,L]
+
+    # Non-public file types and repo/tooling artifacts
+    RewriteRule \.(sql|log|tmp|md)$ - [F,NC,L]
+    RewriteRule ^(Dockerfile|semgrep-results[^/]*\.json)$ - [F,NC,L]
+</IfModule>

@@ -62,7 +62,7 @@ $jsonLdOrg = [
   <meta name="twitter:description" content="<?= $e($pageDesc) ?>" />
   <meta name="twitter:image" content="<?= $e($pageImage) ?>" />
 
-  <script type="application/ld+json"><?= json_encode($jsonLdOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
+  <script type="application/ld+json"><?= json_encode($jsonLdOrg, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
   <script>
     try {
       document.documentElement.dataset.theme = localStorage.getItem("ts-theme") ||

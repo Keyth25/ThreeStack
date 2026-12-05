@@ -1,3 +1,10 @@
 .git
 nul
 *.log
+
+# Not needed in the image (also denied by Apache rules regardless)
+.github
+Dockerfile
+.dockerignore
+semgrep-results*.json
+SECURITY-SCAN-REPORT.md

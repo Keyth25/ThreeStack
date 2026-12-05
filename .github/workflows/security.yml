@@ -1,0 +1,43 @@
+name: Security scan
+
+# Runs the Semgrep community rulesets on every push and PR so new
+# findings fail the build.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: semgrep-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  semgrep:
+    runs-on: ubuntu-latest
+    container: semgrep/semgrep:1.188.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Semgrep scan
+        run: |
+          semgrep scan \
+            --config p/php \
+            --config p/javascript \
+            --config p/sql-injection \
+            --config p/xss \
+            --config p/owasp-top-ten \
+            --config p/security-audit \
+            --config p/secrets \
+            --config p/command-injection \
+            --config p/insecure-transport \
+            --config p/docker-compose \
+            --config p/github-actions \
+            --exclude='**/main.dart.js' \
+            --exclude='**/flutter*.js' \
+            --exclude='**/assets/index-*.js' \
+            --metrics off --error .
