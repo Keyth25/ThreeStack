@@ -1,0 +1,302 @@
+/* ============================================================
+   IMPACT TRAVEL ASIA — System Preview page styles
+   Builds on style.css (header, footer, buttons, tokens).
+   ============================================================ */
+
+/* ---------- Hero / breadcrumb ---------- */
+.pv-hero {
+  padding: 150px 0 64px;
+  background:
+    radial-gradient(720px 200px at 8% 0%, rgba(0, 169, 157, .14), transparent 60%),
+    linear-gradient(180deg, var(--mint) 0%, var(--white) 100%);
+}
+.pv-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--text-sec);
+  margin-bottom: 18px;
+}
+.pv-crumbs a { color: var(--teal-dark); }
+.pv-crumbs a:hover { text-decoration: underline; }
+.pv-crumbs .crumb-sep { opacity: .5; }
+
+.pv-hero h1 {
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  color: var(--heading);
+  letter-spacing: -.02em;
+  margin-bottom: 14px;
+}
+.pv-hero .pv-lede {
+  max-width: 720px;
+  font-size: 1.08rem;
+  color: var(--text-sec);
+}
+.pv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--white);
+  border: 1.5px solid rgba(0, 169, 157, .35);
+  color: var(--teal-dark);
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 20px;
+}
+
+/* ---------- Flow steps ---------- */
+.pv-section { padding: 56px 0; }
+.pv-section + .pv-section { padding-top: 0; }
+
+.pv-stage-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: var(--white);
+  font-size: .75rem;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.pv-section h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 800;
+  color: var(--heading);
+  letter-spacing: -.02em;
+  margin-bottom: 8px;
+}
+.pv-section > .container > p.pv-sub {
+  color: var(--text-sec);
+  max-width: 640px;
+  margin-bottom: 26px;
+}
+
+.pv-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  counter-reset: pvstep;
+}
+.pv-step {
+  position: relative;
+  background: var(--white);
+  border: 1.5px solid rgba(7, 59, 80, .08);
+  border-radius: var(--radius-md);
+  padding: 24px 20px 22px;
+  box-shadow: var(--shadow-soft);
+}
+.pv-step::before {
+  counter-increment: pvstep;
+  content: counter(pvstep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 130%);
+  color: var(--white);
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 18px rgba(0, 169, 157, .3);
+}
+.pv-step h3 {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--heading);
+  margin-bottom: 6px;
+}
+.pv-step p {
+  font-size: .9rem;
+  color: var(--text-sec);
+}
+
+/* ---------- Demo accounts ---------- */
+.pv-accounts-card {
+  background: var(--white);
+  border: 1.5px solid rgba(7, 59, 80, .08);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+.pv-table-wrap { overflow-x: auto; }
+.pv-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+.pv-table th {
+  text-align: left;
+  font-size: .75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-sec);
+  padding: 16px 20px;
+  background: var(--light-blue);
+}
+.pv-table td {
+  padding: 16px 20px;
+  border-top: 1px solid rgba(7, 59, 80, .08);
+  font-size: .95rem;
+  vertical-align: middle;
+}
+.pv-table code {
+  font-family: "DM Sans", monospace;
+  font-size: .85rem;
+  background: var(--mint);
+  color: var(--teal-dark);
+  padding: 3px 9px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+.pv-role {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  color: var(--heading);
+  white-space: nowrap;
+}
+.pv-role-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.pv-role-dot.pv-dot-admin { background: var(--star); }
+.pv-accounts-note {
+  padding: 14px 20px;
+  font-size: .88rem;
+  color: var(--text-sec);
+  background: var(--mint);
+  border-top: 1px solid rgba(7, 59, 80, .06);
+}
+.btn-sm {
+  padding: 9px 20px;
+  font-size: .85rem;
+}
+
+/* ---------- Preview link cards ---------- */
+.pv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.pv-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--white);
+  border: 1.5px solid rgba(7, 59, 80, .08);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  box-shadow: var(--shadow-soft);
+  transition: transform .25s var(--ease), box-shadow .25s var(--ease),
+              border-color .25s var(--ease);
+  text-align: left;
+  width: 100%;
+}
+.pv-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 169, 157, .5);
+  box-shadow: var(--shadow-card);
+}
+.pv-card-ico {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--teal-dark);
+}
+.pv-card-ico svg { width: 22px; height: 22px; }
+.pv-card-body { flex: 1; min-width: 0; }
+.pv-card-body strong {
+  display: block;
+  font-size: .98rem;
+  font-weight: 800;
+  color: var(--heading);
+  margin-bottom: 2px;
+}
+.pv-card-body small {
+  display: block;
+  font-size: .84rem;
+  color: var(--text-sec);
+  line-height: 1.45;
+}
+.pv-card-arrow {
+  flex: 0 0 auto;
+  color: var(--teal);
+  transition: transform .25s var(--ease);
+}
+.pv-card:hover .pv-card-arrow { transform: translateX(4px); }
+.pv-card-arrow svg { width: 18px; height: 18px; display: block; }
+
+/* ---------- Note ---------- */
+.pv-note {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  background: var(--light-blue);
+  border: 1.5px solid rgba(0, 169, 157, .25);
+  border-radius: var(--radius-md);
+  padding: 22px 24px;
+}
+.pv-note svg {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  color: var(--teal-dark);
+  margin-top: 2px;
+}
+.pv-note strong { color: var(--heading); }
+.pv-note p { font-size: .92rem; color: var(--text-sec); }
+.pv-note code {
+  font-size: .82rem;
+  background: var(--white);
+  color: var(--teal-dark);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 960px) {
+  .pv-steps { grid-template-columns: repeat(2, 1fr); }
+  .pv-grid  { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .pv-hero { padding-top: 120px; }
+  .pv-steps { grid-template-columns: 1fr; }
+  .pv-grid  { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   DARK THEME — preview-page overrides
+   Palette + header/footer overrides live in style.css.
+   ============================================================ */
+/* keep true-white text sitting on coloured surfaces */
+html[data-theme="dark"] .pv-stage-tag,
+html[data-theme="dark"] .pv-step::before { color: #fff; }
+
+html[data-theme="dark"] .pv-step,
+html[data-theme="dark"] .pv-accounts-card,
+html[data-theme="dark"] .pv-card { border-color: rgba(255, 255, 255, .1); }
+html[data-theme="dark"] .pv-card:hover { box-shadow: 0 14px 34px rgba(0, 0, 0, .55); }
+html[data-theme="dark"] .pv-table td { border-top-color: rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .pv-accounts-note { border-top-color: rgba(255, 255, 255, .08); }
+html[data-theme="dark"] .pv-step::before { box-shadow: 0 8px 18px rgba(0, 0, 0, .45); }
